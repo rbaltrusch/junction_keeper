@@ -1,0 +1,98 @@
+signal
+
+- SOS signal boats
+- network signal (again...)
+- outer space signal to clean up (de-noise, bandpass, spectrogram
+- traffic signal (lights changing or signal your car)
+- trains signal
+
+    you work as a train signaller
+        each train block can only contain one train at a time (normally)
+        you manually set the signals on a block to yellow (slow down)
+            or red (used)
+            trains run around the map automatically according to your signals
+            if they crash you lose (or take minus points)
+            rate punctuality and time in business as signaller
+
+
+worked from:
+    8:25 until 8h55         0h30    theme thinking
+    9:00 until 11:20        2h20
+    12h20 until 13h10       0h50
+    13h40 until 14h40       1
+    15h00 until 16h57       1h57
+    18h03 until 20h23       2
+    Sun 8h30 until 9h00
+    Sun 9h45 until 14h18
+    14h33 until 15h38
+    16h00 until 16h50
+    18h38 until 
+
+todo
+    fix route connections
+    train crash shader
+    train crash screenshake
+    pause game when in objective popup
+    apply forces to trains instead
+
+    sounds
+        train rolling
+        set signal
+        remove signal
+
+    other maps
+    modes
+        survive x minutes
+            no collisions at all?
+            reach x points
+        trains get faster
+        more trains spawn
+
+    animations
+        train start
+        train brake
+        train max speed
+        train explode
+
+    more start and max speed sounds
+
+    retry controls
+    flip train sprite so they face their target
+    complete level screen
+    some trains are faster than others
+    art (tilesheet, trains)
+    spawn trains in main menu
+    options menu
+
+done:
+    sounds:
+        x train braking
+        x train collide
+        x train up to max speed
+        x train starts sound
+        x hover
+
+    signals1
+        x reverse
+        x stop
+
+    train crashes
+        x behaviour
+        x animation
+
+    x fix train spawning (exclusive per train station)
+
+    x train ends sound (maybe animation)
+
+    points
+        x font
+        x for arrival
+        ~ minus for late?
+        x minus for collisions
+        x add animation on add / remove
+
+    x center score label
+    x controls screen
+    x music
+    x main menu
+    x story screen

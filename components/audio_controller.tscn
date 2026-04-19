@@ -1,0 +1,13 @@
+[gd_scene load_steps=3 format=3 uid="uid://lxo1hwc7e5l6"]
+
+[ext_resource type="Script" uid="uid://3ujmq0hyae4h" path="res://components/audio_controller.gd" id="1_miohj"]
+[ext_resource type="AudioStream" uid="uid://blbv8spoy844k" path="res://assets/music/music.wav" id="1_ot6us"]
+
+[node name="AudioController" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_miohj")
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("1_ot6us")
+volume_db = 10.0
+autoplay = true

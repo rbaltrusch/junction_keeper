@@ -1,0 +1,42 @@
+[gd_scene load_steps=8 format=3 uid="uid://lxr57duqsrwv"]
+
+[ext_resource type="Script" uid="uid://evc7dnwqdnhm" path="res://scenes/level_3.gd" id="1_6lxtr"]
+[ext_resource type="PackedScene" uid="uid://dck8kv3i45m2" path="res://scenes/game_scene.tscn" id="2_b72m1"]
+[ext_resource type="PackedScene" uid="uid://bj3a5fhr1ooa2" path="res://assets/maps/map1.tscn" id="3_5mhml"]
+[ext_resource type="PackedScene" uid="uid://bkjgfn1s02av8" path="res://components/timer_label.tscn" id="4_rupth"]
+[ext_resource type="PackedScene" uid="uid://bxgidruxudyf4" path="res://components/complete_level_popup.tscn" id="5_6qt4k"]
+[ext_resource type="PackedScene" uid="uid://dfgw6auxhrgug" path="res://components/level_3_objective.tscn" id="6_6lxtr"]
+[ext_resource type="PackedScene" uid="uid://v0kkngkmqy0v" path="res://components/lose_level_popup.tscn" id="7_b72m1"]
+
+[node name="Level" type="Node2D"]
+self_modulate = Color(1, 1, 1, 0)
+script = ExtResource("1_6lxtr")
+
+[node name="World" parent="." instance=ExtResource("2_b72m1")]
+can_spawn_more_trains = true
+train_spawn_chance_per_second = 0.025
+speed = 1.35
+point_loss_on_crash = -75
+
+[node name="TileMapLayer" parent="." instance=ExtResource("3_5mhml")]
+
+[node name="TimerLabelContainer" parent="." instance=ExtResource("4_rupth")]
+offset_right = 100.0
+initial_time = 300
+
+[node name="Level3Objective" parent="." instance=ExtResource("6_6lxtr")]
+process_mode = 3
+initial_position = 0
+position = Vector2i(120, 58)
+size = Vector2i(400, 3026)
+
+[node name="CompleteLevelPopup" parent="." instance=ExtResource("5_6qt4k")]
+visible = false
+
+[node name="LoseLevelPopup" parent="." instance=ExtResource("7_b72m1")]
+visible = false
+
+[connection signal="about_to_popup" from="Level3Objective" to="." method="_on_level_3_objective_about_to_popup"]
+[connection signal="popup_hide" from="Level3Objective" to="." method="_on_level_3_objective_popup_hide"]
+[connection signal="popup_hide" from="CompleteLevelPopup" to="." method="_on_complete_level_popup_popup_hide"]
+[connection signal="popup_hide" from="LoseLevelPopup" to="." method="_on_lose_level_popup_popup_hide"]

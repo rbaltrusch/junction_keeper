@@ -1,0 +1,77 @@
+[gd_scene load_steps=6 format=3 uid="uid://v0kkngkmqy0v"]
+
+[ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="1_l2qxk"]
+[ext_resource type="Script" uid="uid://bkjiqr7e8tkym" path="res://components/lose_level_popup.gd" id="2_yt1lx"]
+[ext_resource type="AudioStream" uid="uid://dyifxdtw5vc4y" path="res://assets/sounds/hover.wav" id="3_tqgh5"]
+[ext_resource type="AudioStream" uid="uid://cv5ekvp4wollp" path="res://assets/sounds/lose.wav" id="4_l2qxk"]
+
+[sub_resource type="Theme" id="Theme_h8k4f"]
+default_font = ExtResource("1_l2qxk")
+
+[node name="LoseLevelPopup" type="Popup"]
+auto_translate_mode = 1
+title = "Day Complete..."
+initial_position = 1
+size = Vector2i(400, 171)
+visible = true
+borderless = false
+theme = SubResource("Theme_h8k4f")
+script = ExtResource("2_yt1lx")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_tqgh5")
+
+[node name="LoseSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_l2qxk")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_top = -1.0
+offset_right = 399.0
+offset_bottom = 98.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer2"]
+custom_minimum_size = Vector2(0, 110)
+layout_mode = 2
+bbcode_enabled = true
+text = "[center]Your rail manager signals you he's [shake rate=20.0 level=5 connected=1][outline_color=#d50000][outline_size=4][font size=20]not too happy...[/font][/outline_size][/outline_color][/shake][/center]
+
+[center][pulse freq=0.7 color=#ffffff40 ease=-2.0]You seem to have failed his expectations...[/pulse][/center]"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+
+[node name="OkButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_fonts/font = ExtResource("1_l2qxk")
+text = " "
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer/OkButton"]
+layout_mode = 2
+offset_left = -1.0
+offset_top = 4.0
+offset_right = 388.0
+offset_bottom = 28.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("1_l2qxk")
+bbcode_enabled = true
+text = "[pulse freq=0.7 color=#ffffff40 ease=-2.0][center][wave amp=12.0 freq=3.0 connected=1]Try again[/wave][/center][/pulse]"
+
+[connection signal="about_to_popup" from="." to="." method="_on_about_to_popup"]
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/MarginContainer/OkButton" to="." method="_on_ok_button_mouse_entered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/OkButton" to="." method="_on_ok_button_pressed"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/MarginContainer/OkButton/RichTextLabel" to="MarginContainer/VBoxContainer/MarginContainer/OkButton" method="_on_rich_text_label_focus_entered"]

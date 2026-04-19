@@ -1,0 +1,81 @@
+[gd_scene load_steps=6 format=3 uid="uid://cju0yt6xqftom"]
+
+[ext_resource type="Script" uid="uid://bt21hb6i7dmr4" path="res://scenes/controls_menu.gd" id="1_d0u3u"]
+[ext_resource type="Texture2D" uid="uid://befbkvs8dehif" path="res://assets/sprites/menu_background.png" id="1_kdy74"]
+[ext_resource type="AudioStream" uid="uid://dyifxdtw5vc4y" path="res://assets/sounds/hover.wav" id="2_n0kuk"]
+[ext_resource type="PackedScene" uid="uid://c5utsrfjx2bo5" path="res://components/title_label.tscn" id="4_n0kuk"]
+[ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="5_knfhs"]
+
+[node name="ControlsMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d0u3u")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_n0kuk")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_kdy74")
+
+[node name="TitleLabel" parent="." instance=ExtResource("4_n0kuk")]
+layout_mode = 0
+anchors_preset = 0
+
+[node name="ControlsLabel" type="RichTextLabel" parent="."]
+clip_contents = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -320.0
+offset_top = -4.0
+offset_right = 320.0
+offset_bottom = 186.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/normal_font = ExtResource("5_knfhs")
+theme_override_font_sizes/normal_font_size = 12
+bbcode_enabled = true
+text = "[center]You are a train operator manually signalling trains[wave amp=20.0 freq=3.0 connected=1] ...[/wave][/center]
+[pulse freq=1.0 color=#ffffff40 ease=-2.0][center][outline_color=#e0ba44ea][outline_size=3]Keep them from crashing![/outline_size][/outline_color][/center][/pulse]
+
+[center]Hover trains to check their itinerary![/center]
+
+[center]Left mouse button: Cycle rail signal[/center]
+[center]Right mouse button: Clear rail signal[/center]
+[center]F: Speed up game speed[/center]
+[center]D: Slow down game speed[/center]
+[center]Escape: Back to main menu[/center]"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = 149.0
+offset_right = 31.0
+offset_bottom = 177.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="BackButton" type="Button" parent="HBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_knfhs")
+text = "Back"
+
+[connection signal="mouse_entered" from="HBoxContainer/BackButton" to="." method="_on_button_mouse_entered"]
+[connection signal="pressed" from="HBoxContainer/BackButton" to="." method="_on_button_pressed"]

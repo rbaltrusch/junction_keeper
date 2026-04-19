@@ -1,0 +1,38 @@
+[gd_scene load_steps=8 format=3 uid="uid://fqrv7js82q8p"]
+
+[ext_resource type="Script" uid="uid://qx0vvxbyqe4k" path="res://scenes/level_2.gd" id="1_2k3dv"]
+[ext_resource type="PackedScene" uid="uid://dck8kv3i45m2" path="res://scenes/game_scene.tscn" id="2_alqfr"]
+[ext_resource type="PackedScene" uid="uid://bj3a5fhr1ooa2" path="res://assets/maps/map1.tscn" id="3_yqkch"]
+[ext_resource type="PackedScene" uid="uid://bkjgfn1s02av8" path="res://components/timer_label.tscn" id="4_6ep0u"]
+[ext_resource type="PackedScene" uid="uid://bxgidruxudyf4" path="res://components/complete_level_popup.tscn" id="5_alqfr"]
+[ext_resource type="PackedScene" uid="uid://cebuhca1oeqpf" path="res://components/level_2_objective.tscn" id="6_yqkch"]
+[ext_resource type="PackedScene" uid="uid://v0kkngkmqy0v" path="res://components/lose_level_popup.tscn" id="7_6ep0u"]
+
+[node name="Level" type="Node2D"]
+self_modulate = Color(1, 1, 1, 0)
+script = ExtResource("1_2k3dv")
+
+[node name="World" parent="." instance=ExtResource("2_alqfr")]
+can_spawn_more_trains = true
+train_spawn_chance_per_second = 0.017
+speed = 1.2
+point_loss_on_crash = -75
+
+[node name="TileMapLayer" parent="." instance=ExtResource("3_yqkch")]
+
+[node name="TimerLabelContainer" parent="." instance=ExtResource("4_6ep0u")]
+offset_right = 100.0
+
+[node name="Level2Objective" parent="." instance=ExtResource("6_yqkch")]
+process_mode = 3
+
+[node name="CompleteLevelPopup" parent="." instance=ExtResource("5_alqfr")]
+visible = false
+
+[node name="LoseLevelPopup" parent="." instance=ExtResource("7_6ep0u")]
+visible = false
+
+[connection signal="about_to_popup" from="Level2Objective" to="." method="_on_level_2_objective_about_to_popup"]
+[connection signal="popup_hide" from="Level2Objective" to="." method="_on_level_2_objective_popup_hide"]
+[connection signal="popup_hide" from="CompleteLevelPopup" to="." method="_on_complete_level_popup_popup_hide"]
+[connection signal="popup_hide" from="LoseLevelPopup" to="." method="_on_lose_level_popup_popup_hide"]

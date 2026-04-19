@@ -1,0 +1,22 @@
+[gd_scene load_steps=2 format=3 uid="uid://c5utsrfjx2bo5"]
+
+[ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="1_axnpv"]
+
+[node name="TitleLabel" type="RichTextLabel"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -320.0
+offset_right = 320.0
+offset_bottom = 189.0
+grow_horizontal = 2
+theme_override_colors/default_color = Color(0.925353, 0.925353, 0.925353, 1)
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_colors/font_shadow_color = Color(0.835294, 0, 0, 1)
+theme_override_constants/outline_size = 10
+theme_override_constants/shadow_offset_x = 0
+theme_override_constants/shadow_outline_size = 10
+theme_override_fonts/normal_font = ExtResource("1_axnpv")
+theme_override_font_sizes/normal_font_size = 70
+bbcode_enabled = true
+text = "[center][wave amp=50.0 freq=3.0 connected=1]Junction Keeper[/wave][/center]"

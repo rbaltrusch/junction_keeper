@@ -1,0 +1,11 @@
+extends MarginContainer
+
+@export var initial_time: int = 180
+
+@onready var label = $TimeLabel
+
+func _ready() -> void:
+	update_time(initial_time)
+
+func update_time(time: float):
+	label.text = "Time %.2f" % time

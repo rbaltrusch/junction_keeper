@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://bpsmd58k4bi25"]
+
+[ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="1_sxtgw"]
+
+[sub_resource type="Theme" id="Theme_yqkch"]
+default_font = ExtResource("1_sxtgw")
+
+[node name="Level1Objective" type="Popup"]
+auto_translate_mode = 1
+title = "Objective Briefing"
+initial_position = 3
+size = Vector2i(450, 290)
+current_screen = 0
+visible = true
+borderless = false
+theme = SubResource("Theme_yqkch")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[center]It's your first day on the job at the [pulse freq=0.7 color=#ffffff40 ease=-2.0][outline_color=#e0ba44ea][outline_size=3]Great New Rail Corporation![/outline_size][/outline_color][/pulse][/center]
+
+[center]Unfortunately, the automatic signalling equipment has failed, [wave amp=20.0 freq=3.0 connected=1]...[/wave] or not arrived, [wave amp=20.0 freq=3.0 connected=1]...[/wave] or something like that[wave amp=20.0 freq=3.0 connected=1]...[/wave] [fade start=0 length=50](nobody can quite remember)[wave amp=20.0 freq=3.0 connected=1]...[/wave][/fade][/center]
+
+[center]Anyway, it's your job now - [rainbow freq=0.45 sat=0.5 val=0.8 speed=0.7][wave amp=15.0 freq=3.0 connected=1]Enjoy![/wave][/rainbow][/center]
+
+[center]Reach [pulse freq=0.7 color=#ffffff40 ease=-2.0][outline_color=#e0ba44ea][outline_size=3]200 points[/outline_size][/outline_color][/pulse] to survive the day![/center]
+
+[center][pulse freq=0.7 color=#ffffff40 ease=-2.0][font size=12]PS: Hover trains to check where their itinerary.[/font][/pulse][/center]
+"
+fit_content = true

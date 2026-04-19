@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://dfgw6auxhrgug"]
+
+[ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="1_5e8w2"]
+
+[sub_resource type="Theme" id="Theme_yqkch"]
+default_font = ExtResource("1_5e8w2")
+
+[node name="Level3Objective" type="Popup"]
+auto_translate_mode = 1
+title = "Objective Briefing"
+initial_position = 1
+size = Vector2i(400, 244)
+visible = true
+borderless = false
+theme = SubResource("Theme_yqkch")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 1.0
+offset_top = 9.0
+offset_right = 1.0
+offset_bottom = 8.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="RichTextLabel" parent="MarginContainer"]
+layout_mode = 2
+bbcode_enabled = true
+text = "[center]After you did so well on your second day, you were promoted to:[/center]
+[center][rainbow freq=0.9 sat=0.5 val=0.8 speed=0.7][wave amp=15.0 freq=3.0 connected=1]Senior Rail Signalling Engineer![/wave][/rainbow]
+
+[center]Though this yields you no raise just yet, it does come with a great deal more responsibility:[/center]
+
+[center]Reach [pulse freq=0.7 color=#ffffff40 ease=-2.0][outline_color=#e0ba44ea][outline_size=3]500 points in under 5 minutes[/outline_size][/outline_color][/pulse] [wave amp=20.0 freq=3.0 connected=1]...[/wave] and don't let any train crash or you're in [shake rate=20.0 level=5 connected=1][outline_color=#d50000][outline_size=4]big trouble![/outline_size][/outline_color][/shake][/center]
+"
+fit_content = true

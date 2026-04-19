@@ -1,0 +1,190 @@
+[gd_scene load_steps=21 format=3 uid="uid://dck8kv3i45m2"]
+
+[ext_resource type="Script" uid="uid://dpm4n2fuj7dlw" path="res://scripts/map_1.gd" id="1_ldkr4"]
+[ext_resource type="Texture2D" uid="uid://dn4ia5tj3jb62" path="res://assets/sprites/game_background.png" id="2_mwyo0"]
+[ext_resource type="TileSet" uid="uid://bkashjtrv8lu" path="res://assets/maps/tilesheet.tres" id="3_mwyo0"]
+[ext_resource type="Script" uid="uid://cvrjjiw7op7jj" path="res://scenes/score_label.gd" id="4_s76x2"]
+[ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="5_77hjl"]
+[ext_resource type="AudioStream" uid="uid://blhwbia6x1x1c" path="res://assets/sounds/DecreasePoints1.wav" id="6_6aqbo"]
+[ext_resource type="Script" uid="uid://bp3i82ttqgm6u" path="res://scenes/game_scene_buttons.gd" id="6_s76x2"]
+[ext_resource type="AudioStream" uid="uid://cwq58ka4lai2p" path="res://assets/sounds/DecreasePoints2.wav" id="7_ro0ie"]
+[ext_resource type="AudioStream" uid="uid://def47ny4sgs0v" path="res://assets/sounds/DecreasePoints3.wav" id="8_103ce"]
+[ext_resource type="AudioStream" uid="uid://dt10o60dsgpmx" path="res://assets/sounds/IncreasePoints1.wav" id="9_pb36m"]
+[ext_resource type="AudioStream" uid="uid://b065lu0lg40tl" path="res://assets/sounds/IncreasePoints2.wav" id="10_85lt4"]
+[ext_resource type="AudioStream" uid="uid://bp6jalil1w505" path="res://assets/sounds/IncreasePoints3.wav" id="11_xgstd"]
+[ext_resource type="AudioStream" uid="uid://cpxhotiq6lhvt" path="res://assets/sounds/brake.wav" id="12_ttvoq"]
+[ext_resource type="AudioStream" uid="uid://xvlanfq0bo4r" path="res://assets/sounds/start_train.wav" id="13_rw4oa"]
+[ext_resource type="AudioStream" uid="uid://cjrepvyhxqm62" path="res://assets/sounds/train_max_speed.wav" id="14_r47aq"]
+[ext_resource type="AudioStream" uid="uid://dyifxdtw5vc4y" path="res://assets/sounds/hover.wav" id="15_6irsn"]
+[ext_resource type="AudioStream" uid="uid://dh5i8ocr8cx2n" path="res://assets/sounds/train_arrived.wav" id="15_ldkr4"]
+[ext_resource type="AudioStream" uid="uid://b2whfnlcs7rf8" path="res://assets/sounds/set_signal.wav" id="16_liy57"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2ocke"]
+streams_count = 3
+stream_0/stream = ExtResource("6_6aqbo")
+stream_1/stream = ExtResource("7_ro0ie")
+stream_2/stream = ExtResource("8_103ce")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_1rvba"]
+streams_count = 3
+stream_0/stream = ExtResource("9_pb36m")
+stream_1/stream = ExtResource("10_85lt4")
+stream_2/stream = ExtResource("11_xgstd")
+
+[node name="World" type="Node2D"]
+script = ExtResource("1_ldkr4")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+self_modulate = Color(1, 1, 1, 0.32549)
+offset_right = 640.0
+offset_bottom = 360.0
+texture = ExtResource("2_mwyo0")
+
+[node name="HighlightTileMapLayer" type="TileMapLayer" parent="."]
+modulate = Color(1, 1, 1, 0.396078)
+self_modulate = Color(1, 1, 1, 0.352941)
+top_level = true
+tile_set = ExtResource("3_mwyo0")
+
+[node name="SignalTileMapLayer" type="TileMapLayer" parent="."]
+modulate = Color(1, 1, 1, 0.835294)
+self_modulate = Color(1, 1, 1, 0.827451)
+tile_set = ExtResource("3_mwyo0")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="CenterContainer" type="CenterContainer" parent="CanvasLayer"]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 37.0
+grow_horizontal = 2
+size_flags_horizontal = 3
+
+[node name="ScoreLabelManager" type="HBoxContainer" parent="CanvasLayer/CenterContainer"]
+layout_mode = 2
+alignment = 1
+script = ExtResource("4_s76x2")
+
+[node name="ScoreLabel" type="Label" parent="CanvasLayer/CenterContainer/ScoreLabelManager"]
+layout_mode = 2
+theme_override_colors/font_shadow_color = Color(0.835294, 0, 0, 1)
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_constants/outline_size = 2
+theme_override_constants/shadow_outline_size = 2
+theme_override_fonts/font = ExtResource("5_77hjl")
+theme_override_font_sizes/font_size = 30
+text = "Score: 0"
+horizontal_alignment = 1
+
+[node name="SpeedLabel" type="Label" parent="CanvasLayer"]
+offset_left = 269.0
+offset_top = 35.0
+offset_right = 371.0
+offset_bottom = 57.0
+tooltip_text = "Change speed: D and F"
+mouse_filter = 1
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_77hjl")
+text = "Speed: 1"
+horizontal_alignment = 1
+
+[node name="EffectsLayer" type="Control" parent="."]
+z_index = 88
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+size_flags_horizontal = 8
+
+[node name="ButtonContainer" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 640.0
+offset_top = 360.0
+offset_right = 640.0
+offset_bottom = 360.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("6_s76x2")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="ButtonContainer"]
+stream = ExtResource("15_6irsn")
+
+[node name="MarginContainer" type="MarginContainer" parent="ButtonContainer"]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -66.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ButtonContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="PauseButton" type="Button" parent="ButtonContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_77hjl")
+text = "Toggle pause"
+
+[node name="RetryButton" type="Button" parent="ButtonContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_77hjl")
+text = "Retry"
+
+[node name="QuitButton" type="Button" parent="ButtonContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("5_77hjl")
+text = "Quit to menu"
+
+[node name="DecreasePointsSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_2ocke")
+volume_db = -10.0
+
+[node name="IncreasePointsSound" type="AudioStreamPlayer" parent="."]
+stream = SubResource("AudioStreamRandomizer_1rvba")
+volume_db = -10.0
+max_polyphony = 3
+
+[node name="BrakeSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("12_ttvoq")
+volume_db = -2.0
+
+[node name="StartTrainSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("13_rw4oa")
+max_polyphony = 2
+
+[node name="TrainMaxSpeedSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("14_r47aq")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_6irsn")
+
+[node name="TrainArrivedSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("15_ldkr4")
+volume_db = 4.521
+
+[node name="SetSignalSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("16_liy57")
+
+[connection signal="mouse_entered" from="ButtonContainer/MarginContainer/VBoxContainer/PauseButton" to="ButtonContainer" method="_on_pause_button_mouse_entered"]
+[connection signal="pressed" from="ButtonContainer/MarginContainer/VBoxContainer/PauseButton" to="ButtonContainer" method="_on_pause_button_pressed"]
+[connection signal="mouse_entered" from="ButtonContainer/MarginContainer/VBoxContainer/RetryButton" to="ButtonContainer" method="_on_retry_button_mouse_entered"]
+[connection signal="pressed" from="ButtonContainer/MarginContainer/VBoxContainer/RetryButton" to="ButtonContainer" method="_on_retry_button_pressed"]
+[connection signal="mouse_entered" from="ButtonContainer/MarginContainer/VBoxContainer/QuitButton" to="ButtonContainer" method="_on_quit_button_mouse_entered"]
+[connection signal="pressed" from="ButtonContainer/MarginContainer/VBoxContainer/QuitButton" to="ButtonContainer" method="_on_quit_button_pressed"]

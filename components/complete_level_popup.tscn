@@ -1,0 +1,84 @@
+[gd_scene load_steps=6 format=3 uid="uid://bxgidruxudyf4"]
+
+[ext_resource type="Script" uid="uid://um64bbbax6dg" path="res://components/complete_level_popup.gd" id="1_hutrj"]
+[ext_resource type="AudioStream" uid="uid://dyifxdtw5vc4y" path="res://assets/sounds/hover.wav" id="2_h8k4f"]
+[ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="3_h8k4f"]
+[ext_resource type="AudioStream" uid="uid://3en435p6fy1l" path="res://assets/sounds/win.wav" id="4_qryyx"]
+
+[sub_resource type="Theme" id="Theme_h8k4f"]
+default_font = ExtResource("3_h8k4f")
+
+[node name="CompleteLevelPopup" type="Popup"]
+auto_translate_mode = 1
+title = "Day Complete!"
+initial_position = 1
+size = Vector2i(266, 103)
+visible = true
+borderless = false
+theme = SubResource("Theme_h8k4f")
+script = ExtResource("1_hutrj")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_h8k4f")
+
+[node name="WinSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_qryyx")
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+offset_top = -1.0
+offset_right = 266.0
+offset_bottom = 98.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+
+[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 10
+
+[node name="Label" type="Label" parent="MarginContainer/VBoxContainer/MarginContainer2"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_h8k4f")
+text = "You completed the day!"
+
+[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer/VBoxContainer/MarginContainer"]
+layout_mode = 2
+
+[node name="OkButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_fonts/font = ExtResource("3_h8k4f")
+text = " "
+
+[node name="RichTextLabel" type="RichTextLabel" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/OkButton"]
+layout_mode = 2
+offset_left = -1.0
+offset_top = 4.0
+offset_right = 256.0
+offset_bottom = 28.0
+mouse_filter = 1
+theme_override_fonts/normal_font = ExtResource("3_h8k4f")
+bbcode_enabled = true
+text = "[center][wave amp=15.0 freq=3.0 connected=1]~~~ Go home ~~~[/wave][/center]"
+
+[node name="KeepPlayingButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("3_h8k4f")
+text = "Keep playing!"
+
+[connection signal="about_to_popup" from="." to="." method="_on_about_to_popup"]
+[connection signal="visibility_changed" from="." to="." method="_on_visibility_changed"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/OkButton" to="." method="_on_ok_button_mouse_entered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/OkButton" to="." method="_on_ok_button_pressed"]
+[connection signal="focus_entered" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/OkButton/RichTextLabel" to="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/OkButton" method="_on_rich_text_label_focus_entered"]
+[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/KeepPlayingButton" to="." method="_on_keep_playing_button_mouse_entered"]
+[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/VBoxContainer/KeepPlayingButton" to="." method="_on_keep_playing_button_pressed"]
