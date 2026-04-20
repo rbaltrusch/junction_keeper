@@ -14,20 +14,6 @@ signal
             if they crash you lose (or take minus points)
             rate punctuality and time in business as signaller
 
-
-worked from:
-    8:25 until 8h55         0h30    theme thinking
-    9:00 until 11:20        2h20
-    12h20 until 13h10       0h50
-    13h40 until 14h40       1
-    15h00 until 16h57       1h57
-    18h03 until 20h23       2
-    Sun 8h30 until 9h00
-    Sun 9h45 until 14h18
-    14h33 until 15h38
-    16h00 until 16h50
-    18h38 until 
-
 todo
     fix route connections
     train crash shader
