@@ -2,8 +2,8 @@
 
 [ext_resource type="Script" uid="uid://qx0vvxbyqe4k" path="res://scenes/level_2.gd" id="1_2k3dv"]
 [ext_resource type="PackedScene" uid="uid://dck8kv3i45m2" path="res://scenes/game_scene.tscn" id="2_alqfr"]
-[ext_resource type="PackedScene" uid="uid://bj3a5fhr1ooa2" path="res://assets/maps/map1.tscn" id="3_yqkch"]
 [ext_resource type="PackedScene" uid="uid://bkjgfn1s02av8" path="res://components/timer_label.tscn" id="4_6ep0u"]
+[ext_resource type="PackedScene" uid="uid://bc84m7bc513he" path="res://assets/maps/map2.tscn" id="4_hrcei"]
 [ext_resource type="PackedScene" uid="uid://bxgidruxudyf4" path="res://components/complete_level_popup.tscn" id="5_alqfr"]
 [ext_resource type="PackedScene" uid="uid://cebuhca1oeqpf" path="res://components/level_2_objective.tscn" id="6_yqkch"]
 [ext_resource type="PackedScene" uid="uid://v0kkngkmqy0v" path="res://components/lose_level_popup.tscn" id="7_6ep0u"]
@@ -18,7 +18,7 @@ train_spawn_chance_per_second = 0.017
 speed = 1.2
 point_loss_on_crash = -75
 
-[node name="TileMapLayer" parent="." instance=ExtResource("3_yqkch")]
+[node name="TileMapLayer" parent="." instance=ExtResource("4_hrcei")]
 
 [node name="TimerLabelContainer" parent="." instance=ExtResource("4_6ep0u")]
 offset_right = 100.0

@@ -18,7 +18,7 @@ func _ready() -> void:
 		if score >= TARGET_SCORE and level_time <= TIME_LIMIT_SECONDS:
 			complete_level()
 	)
-	world.train_crashed.connect(func(train): lose_level())
+	#world.train_crashed.connect(func(train): lose_level())
 
 func _process(delta: float) -> void:
 	level_time += delta

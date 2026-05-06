@@ -93,6 +93,7 @@ theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_wyt36")
 text = "Level 3"
+alignment = 0
 
 [node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
 layout_mode = 2
