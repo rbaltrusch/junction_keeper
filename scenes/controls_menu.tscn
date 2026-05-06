@@ -27,6 +27,11 @@ texture = ExtResource("1_kdy74")
 [node name="TitleLabel" parent="." instance=ExtResource("4_n0kuk")]
 layout_mode = 0
 anchors_preset = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 0.0
+offset_right = 640.0
+grow_horizontal = 1
 
 [node name="ControlsLabel" type="RichTextLabel" parent="."]
 clip_contents = false

@@ -28,7 +28,7 @@ initial_time = 300
 process_mode = 3
 initial_position = 0
 position = Vector2i(120, 36)
-size = Vector2i(400, 5721)
+size = Vector2i(400, 5764)
 
 [node name="CompleteLevelPopup" parent="." instance=ExtResource("5_6qt4k")]
 visible = false

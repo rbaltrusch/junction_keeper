@@ -6,7 +6,7 @@ enum Direction {FORWARD, BACKWARD}
 signal request_path(global_position)
 signal request_final_position(global_position)
 signal reached_target(path_data)
-signal collided(train)
+signal collided(train, train2)
 signal started
 signal started_braking
 signal reached_max_speed
@@ -127,9 +127,9 @@ func _on_area_2d_hover() -> void:
 func _on_area_2d_unhover() -> void:
 	unhover.emit(path)
 
-func _on_area_2d_collided() -> void:
+func _on_area_2d_collided(other) -> void:
 	print("collided")
-	collided.emit(self)
+	collided.emit(self, other)
 	animation.play("crash")
 
 func pause():

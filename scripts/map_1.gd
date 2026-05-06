@@ -24,6 +24,7 @@ signal train_crashed(train)
 @onready var start_train_sound = $StartTrainSound
 @onready var set_signal_sound = $SetSignalSound
 @onready var speed_label = $CanvasLayer/SpeedLabel
+@onready var camera = $Camera2D
 
 const TILE_SIZE = 16
 const FPS = 60
@@ -95,11 +96,15 @@ func add_train(spawn_point: Vector2i):
 	train.reached_max_speed.connect($TrainMaxSpeedSound.play)
 	train.started_braking.connect(brake_sound.play)
 	train.started.connect(start_train_sound.play)
-	train.collided.connect(func(train):
+	train.collided.connect(func(train, train2):
 		print("world collided handler")
 		score_manager.train_collided()
 		trains.remove_at(trains.find(train))
 		train_crashed.emit(train)
+		var shake_intensity = clamp(max(train.speed, train2.speed), 0.1, 2)
+		print("starting shake ", shake_intensity, "train_speeds", train.speed, " ", train2.speed)
+		if not camera.is_shaking():
+			camera.shake_screen(shake_intensity)
 	)
 	trains.append(train)
 	train.z_index = 1

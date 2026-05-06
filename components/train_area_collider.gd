@@ -4,8 +4,10 @@ signal hover
 signal unhover
 signal collided
 
+@onready var train = $".."
+
 func _on_area_entered(area: Area2D) -> void:
-	collided.emit()
+	collided.emit(train)
 
 func _on_mouse_exited() -> void:
 	unhover.emit()
