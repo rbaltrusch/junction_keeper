@@ -123,7 +123,7 @@ func _ready() -> void:
 	score_manager = ScoreManager.new()
 	score_manager.point_loss_on_crash = point_loss_on_crash
 	score_manager.updated_score.connect(updated_score.emit)
-	score_manager.updated_score.connect(func(score, increase):
+	score_manager.updated_score.connect(func(_score, increase):
 		var sound = decrease_points_sound if increase < 0 else increase_points_sound
 		sound.play()
 	)
@@ -134,7 +134,7 @@ func _ready() -> void:
 	for spawn_point in pick_spawn_points(initial_amount_of_trains):
 		add_train(spawn_point)
 
-func _process(delta):
+func _process(_delta):
 	if can_spawn_more_trains and train_spawn_chance_per_second / FPS > randf():
 		var spawn_point = pick_spawn_points(1)[0]
 		add_train(spawn_point)
