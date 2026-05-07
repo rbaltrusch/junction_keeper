@@ -70,7 +70,10 @@ func follow_path(delta):
 		wait_timer.start()
 		return
 
+	# reached target
 	if path_index >= path.size():
+		if destroyed:
+			return
 		request_final_position.emit(path[path.size() - 1])
 		reached_target.emit(PathData.new(now() - start_time, path))
 		state = State.WAITING
