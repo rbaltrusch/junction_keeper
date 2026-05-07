@@ -4,7 +4,7 @@ var PointDeltaEffectLabelContainer = preload("res://components/point_delta_effec
 
 @onready var gui = $"../../.."
 @onready var label = $ScoreLabel
-@onready var canvas = $"../../../EffectsLayer"
+@onready var canvas = %EffectsLayer
 
 func _ready():
 	gui.updated_score.connect(_on_updated_score)
@@ -14,6 +14,5 @@ func _on_updated_score(score, increase):
 
 	var point_delta_label_container = PointDeltaEffectLabelContainer.instantiate()
 	var label_spawn_offset = Vector2(17 + 33 * randf(), 17 + 33 * randf()) # HACK
-	point_delta_label_container.global_position = label.global_position + label_spawn_offset
 	canvas.add_child(point_delta_label_container)
 	point_delta_label_container.update_text(increase)
