@@ -1,0 +1,62 @@
+[gd_scene load_steps=5 format=3 uid="uid://dj8lw5m0a4ayc"]
+
+[ext_resource type="Script" uid="uid://dvuvhssdqbrvk" path="res://components/shakeable_camera.gd" id="1_3qmvq"]
+
+[sub_resource type="Animation" id="Animation_6aqbo"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(320, 180)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:internal_anim_completion_factor")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_77hjl"]
+resource_name = "shake"
+length = 0.15
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:internal_anim_completion_factor")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.15),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ro0ie"]
+_data = {
+&"RESET": SubResource("Animation_6aqbo"),
+&"shake": SubResource("Animation_77hjl")
+}
+
+[node name="Camera" type="Camera2D"]
+position = Vector2(320, 180)
+ignore_rotation = false
+script = ExtResource("1_3qmvq")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ro0ie")
+}
