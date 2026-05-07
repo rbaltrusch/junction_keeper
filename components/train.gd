@@ -30,8 +30,6 @@ var max_speed: float = 0
 var min_speed: float:
 	get: return - max_speed / 2
 
-var paused: bool = false
-
 @onready var wait_timer = $WaitTimer
 @onready var animation = $AnimationPlayer
 
@@ -131,9 +129,3 @@ func _on_area_2d_collided(other) -> void:
 	print("collided")
 	collided.emit(self, other)
 	animation.play("crash")
-
-func pause():
-	paused = true
-
-func unpause():
-	paused = false

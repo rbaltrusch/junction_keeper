@@ -91,8 +91,7 @@ func add_train(spawn_point: Vector2i):
 		#brake_sound.play()
 		arrived_sound.play()
 	)
-	#train.reached_target.connect(func(): brake_sound.play())
-	#train.reached_target.connect(func(): arrived_sound.play())
+
 	train.reached_max_speed.connect($TrainMaxSpeedSound.play)
 	train.started_braking.connect(brake_sound.play)
 	train.started.connect(start_train_sound.play)
