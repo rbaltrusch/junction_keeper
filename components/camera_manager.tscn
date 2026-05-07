@@ -1,0 +1,9 @@
+[gd_scene load_steps=3 format=3 uid="uid://b4lnsbmncab8v"]
+
+[ext_resource type="Script" uid="uid://bxpkw0etb1ojw" path="res://components/camera_manager.gd" id="1_wg65l"]
+[ext_resource type="PackedScene" uid="uid://dj8lw5m0a4ayc" path="res://components/shakeable_camera.tscn" id="2_sk0is"]
+
+[node name="CameraManager" type="Node2D"]
+script = ExtResource("1_wg65l")
+
+[node name="Camera" parent="." instance=ExtResource("2_sk0is")]

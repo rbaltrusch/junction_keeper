@@ -3,8 +3,9 @@ extends Node2D
 const Train = preload("res://components/train.tscn")
 const ScoreManager = preload("res://scripts/score_manager.gd")
 
+signal speed_updated(speed)
 signal updated_score(score, increase)
-signal train_crashed(train)
+signal train_crashed(train1, train2)
 
 @export var initial_amount_of_trains: int = 3
 @export var can_spawn_more_trains: bool = false
@@ -95,15 +96,11 @@ func add_train(spawn_point: Vector2i):
 	train.reached_max_speed.connect($TrainMaxSpeedSound.play)
 	train.started_braking.connect(brake_sound.play)
 	train.started.connect(start_train_sound.play)
-	train.collided.connect(func(train, train2):
+	train.collided.connect(func(train1, train2):
 		print("world collided handler")
 		score_manager.train_collided()
-		trains.remove_at(trains.find(train))
-		train_crashed.emit(train)
-		var shake_intensity = clamp(max(train.speed, train2.speed), 0.1, 2)
-		print("starting shake ", shake_intensity, "train_speeds", train.speed, " ", train2.speed)
-		if not camera.is_shaking():
-			camera.shake_screen(shake_intensity)
+		trains.remove_at(trains.find(train1))
+		train_crashed.emit(train1, train2)
 	)
 	trains.append(train)
 	train.z_index = 1
