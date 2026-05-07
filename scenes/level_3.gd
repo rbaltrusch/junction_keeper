@@ -18,6 +18,8 @@ func _ready() -> void:
 		if score >= TARGET_SCORE and level_time <= TIME_LIMIT_SECONDS:
 			complete_level()
 	)
+
+	# removed hard lose condition on train crash because it was unfun
 	#world.train_crashed.connect(func(train): lose_level())
 
 func _process(delta: float) -> void:

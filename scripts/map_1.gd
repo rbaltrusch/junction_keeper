@@ -14,7 +14,7 @@ signal train_crashed(train1, train2)
 @export var speed: float = 1
 @export var point_loss_on_crash: int = 75
 
-@onready var tilemap = $"/root/Level/TileMapLayer"
+@onready var tilemap = %TileMapLayer
 @onready var highlight_map = $HighlightTileMapLayer
 @onready var signal_map = $SignalTileMapLayer
 @onready var decrease_points_sound = $DecreasePointsSound
@@ -24,8 +24,6 @@ signal train_crashed(train1, train2)
 @onready var hover_sound = $HoverSound
 @onready var start_train_sound = $StartTrainSound
 @onready var set_signal_sound = $SetSignalSound
-@onready var speed_label = $CanvasLayer/SpeedLabel
-@onready var camera = $Camera2D
 
 const TILE_SIZE = 16
 const FPS = 60
@@ -116,7 +114,7 @@ func pick_spawn_points(amount: int) -> Array[Vector2i]:
 	return copy.slice(0, amount)
 
 func _ready() -> void:
-	update_speed_label()
+	emit_speed_change()
 	score_manager = ScoreManager.new()
 	score_manager.point_loss_on_crash = point_loss_on_crash
 	score_manager.updated_score.connect(updated_score.emit)
@@ -145,22 +143,22 @@ func _process(_delta):
 		AudioController.update_music_speed(speed_modifier)
 		for train in trains: train.max_speed = speed * speed_modifier
 		for train in trains: train.forward_acceleration = speed * speed_modifier
-		update_speed_label()
+		emit_speed_change()
 
 	elif Input.is_action_just_pressed("slow_down"):
 		speed_modifier = clamp(speed_modifier - 0.25, 1, 4)
 		AudioController.update_music_speed(speed_modifier)
 		for train in trains: train.max_speed = speed * speed_modifier
 		for train in trains: train.forward_acceleration = speed * speed_modifier
-		update_speed_label()
+		emit_speed_change()
 
 	elif Input.is_action_just_pressed("back_to_main_menu"):
 		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
 		return
 
-func update_speed_label():
+func emit_speed_change():
 	var effective_speed = speed * speed_modifier
-	speed_label.text = ("Speed: %d" % effective_speed) if effective_speed == round(effective_speed) else ("Speed: %.2f" % effective_speed)
+	speed_updated.emit(effective_speed)
 
 const ATLAS_HIGHLIGHT = Vector2i(0, 5)
 const ATLAS_STOP = Vector2i(2, 5)

@@ -1,7 +1,6 @@
 extends Node2D
 
-@onready var world = $World
-@onready var timer_label_container = $TimerLabelContainer
+@onready var world = %World
 @onready var complete_level_popup = $CompleteLevelPopup
 
 const TARGET_SCORE = 200  # TODO should also apply to objective popup

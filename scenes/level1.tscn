@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bj2bp27uakaj6"]
+[gd_scene load_steps=9 format=3 uid="uid://bj2bp27uakaj6"]
 
 [ext_resource type="Script" uid="uid://bffq2a44qd3e5" path="res://scenes/level_1.gd" id="1_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://dck8kv3i45m2" path="res://scenes/game_scene.tscn" id="1_wwpf4"]
@@ -6,17 +6,21 @@
 [ext_resource type="PackedScene" uid="uid://bpsmd58k4bi25" path="res://components/level_1_objective.tscn" id="4_dwgg1"]
 [ext_resource type="PackedScene" uid="uid://bxgidruxudyf4" path="res://components/complete_level_popup.tscn" id="5_ru4tf"]
 [ext_resource type="PackedScene" uid="uid://v0kkngkmqy0v" path="res://components/lose_level_popup.tscn" id="6_6sh32"]
+[ext_resource type="PackedScene" uid="uid://bybfo5b68qdjc" path="res://components/game_gui.tscn" id="7_ejswk"]
+[ext_resource type="PackedScene" uid="uid://b4lnsbmncab8v" path="res://components/camera_manager.tscn" id="8_bbk5w"]
 
 [node name="Level" type="Node2D"]
 self_modulate = Color(1, 1, 1, 0)
 script = ExtResource("1_m7ahb")
 
 [node name="World" parent="." instance=ExtResource("1_wwpf4")]
+unique_name_in_owner = true
 initial_amount_of_trains = 2
 replacement_train_spawn_chance_per_second = 0.3
 point_loss_on_crash = -35
 
 [node name="TileMapLayer" parent="." instance=ExtResource("2_m7ahb")]
+unique_name_in_owner = true
 
 [node name="Level1Objective" parent="." instance=ExtResource("4_dwgg1")]
 process_mode = 3
@@ -27,6 +31,11 @@ visible = false
 
 [node name="LoseLevelPopup" parent="." instance=ExtResource("6_6sh32")]
 visible = false
+
+[node name="Gui" parent="." instance=ExtResource("7_ejswk")]
+
+[node name="CameraManager" parent="." instance=ExtResource("8_bbk5w")]
+size = Vector2i(400, 300)
 
 [connection signal="about_to_popup" from="Level1Objective" to="." method="_on_level_1_objective_about_to_popup"]
 [connection signal="popup_hide" from="Level1Objective" to="." method="_on_level_1_objective_popup_hide"]
