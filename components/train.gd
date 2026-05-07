@@ -14,6 +14,8 @@ signal request_target_state(tile_position)
 signal hover(path, global_position)
 signal unhover(path, global_position)
 
+var destroyed: bool = false
+
 var path_index = 0
 var path: Array[Vector2i] = []
 var state := State.NEED_PATH
@@ -126,6 +128,10 @@ func _on_area_2d_unhover() -> void:
 	unhover.emit(path)
 
 func _on_area_2d_collided(other) -> void:
+	if destroyed:
+		return
+
+	destroyed = true
 	print("collided")
 	collided.emit(self, other)
 	animation.play("crash")
