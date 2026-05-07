@@ -1,24 +1,48 @@
-signal
+new todos
 
-- SOS signal boats
-- network signal (again...)
-- outer space signal to clean up (de-noise, bandpass, spectrogram
-- traffic signal (lights changing or signal your car)
-- trains signal
+change zoom level to fit level
 
-    you work as a train signaller
-        each train block can only contain one train at a time (normally)
-        you manually set the signals on a block to yellow (slow down)
-            or red (used)
-            trains run around the map automatically according to your signals
-            if they crash you lose (or take minus points)
-            rate punctuality and time in business as signaller
+crashed train should not be able to reach target
+
+move buttons to pause menu
+
+replace temp sounds (e.g. points)
+
+particles
+save file
+
+trains get faster while playing
+town should grow while playing?
+
+"Show objective" button
+Do not show objective again upon retry
+
+highlight train target tile differently
+reversing train should arrive properly at target
+reversing train should reverse immediately
+
+remove shake debug controls + debug script
+
+options menu:
+    fullscreen
+    mute
+    master volume
+    sound effects volume
+    screen shake intensity
+
+slow down signal
+recalculate signal
+
+fading signals
+signal allowance (only set amount of signals, maybe regenerating over time? "signal meter")
+
+--------
+
+rate punctuality and time in business as signaller
 
 todo
     fix route connections
     train crash shader
-    train crash screenshake
-    pause game when in objective popup
     apply forces to trains instead
 
     sounds
@@ -82,3 +106,23 @@ done:
     x music
     x main menu
     x story screen
+
+    x train crash screenshake
+    x pause game when in objective popup
+
+--------------
+signal theme brainstorming
+
+- SOS signal boats
+- network signal (again...)
+- outer space signal to clean up (de-noise, bandpass, spectrogram
+- traffic signal (lights changing or signal your car)
+- trains signal
+
+    you work as a train signaller
+        each train block can only contain one train at a time (normally)
+        you manually set the signals on a block to yellow (slow down)
+            or red (used)
+            trains run around the map automatically according to your signals
+            if they crash you lose (or take minus points)
+            rate punctuality and time in business as signaller
