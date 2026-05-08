@@ -1,11 +1,5 @@
 new todos
 
-change zoom level to fit level
-
-crashed train should not be able to reach target
-
-move buttons to pause menu
-
 replace temp sounds (e.g. points)
 
 particles
@@ -21,7 +15,7 @@ highlight train target tile differently
 reversing train should arrive properly at target
 reversing train should reverse immediately
 
-remove shake debug controls + debug script
+main menu buttons not working after coming back to it
 
 options menu:
     fullscreen
@@ -35,6 +29,11 @@ recalculate signal
 
 fading signals
 signal allowance (only set amount of signals, maybe regenerating over time? "signal meter")
+
+Very rarely a train can end up getting confused while reversing, going completely off-track and disappearing into the bushes…
+
+later:
+    remove shake debug controls + debug script
 
 --------
 
@@ -50,7 +49,6 @@ todo
         set signal
         remove signal
 
-    other maps
     modes
         survive x minutes
             no collisions at all?
@@ -68,11 +66,9 @@ todo
 
     retry controls
     flip train sprite so they face their target
-    complete level screen
     some trains are faster than others
     art (tilesheet, trains)
     spawn trains in main menu
-    options menu
 
 done:
     sounds:
@@ -109,6 +105,15 @@ done:
 
     x train crash screenshake
     x pause game when in objective popup
+
+    x change zoom level to fit level
+
+    x crashed train should not be able to reach target
+
+    x fix point delta spawn point
+    x move buttons to pause menu
+
+    x complete level screen
 
 --------------
 signal theme brainstorming
