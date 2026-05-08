@@ -22,7 +22,7 @@ point_loss_on_crash = -35
 [node name="TileMapLayer" parent="." instance=ExtResource("2_m7ahb")]
 unique_name_in_owner = true
 
-[node name="Level1Objective" parent="." instance=ExtResource("4_dwgg1")]
+[node name="Objective" parent="." instance=ExtResource("4_dwgg1")]
 process_mode = 3
 initial_position = 2
 
@@ -37,6 +37,6 @@ visible = false
 [node name="CameraManager" parent="." instance=ExtResource("8_bbk5w")]
 size = Vector2i(400, 300)
 
-[connection signal="about_to_popup" from="Level1Objective" to="." method="_on_level_1_objective_about_to_popup"]
-[connection signal="popup_hide" from="Level1Objective" to="." method="_on_level_1_objective_popup_hide"]
+[connection signal="about_to_popup" from="Objective" to="." method="_on_level_1_objective_about_to_popup"]
+[connection signal="popup_hide" from="Objective" to="." method="_on_level_1_objective_popup_hide"]
 [connection signal="popup_hide" from="CompleteLevelPopup" to="." method="_on_complete_level_popup_popup_hide"]

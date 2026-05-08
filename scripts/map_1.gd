@@ -152,10 +152,6 @@ func _process(_delta):
 		for train in trains: train.forward_acceleration = speed * speed_modifier
 		emit_speed_change()
 
-	elif Input.is_action_just_pressed("back_to_main_menu"):
-		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
-		return
-
 func emit_speed_change():
 	var effective_speed = speed * speed_modifier
 	speed_updated.emit(effective_speed)

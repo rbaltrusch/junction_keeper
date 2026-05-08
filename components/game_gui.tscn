@@ -64,55 +64,70 @@ theme_override_fonts/font = ExtResource("2_h8hf1")
 text = "Speed: 1"
 horizontal_alignment = 1
 
-[node name="ButtonContainer" type="CanvasLayer" parent="."]
+[node name="PauseMenuContainer" type="CanvasLayer" parent="."]
+visible = false
 script = ExtResource("3_k2prr")
 
-[node name="HoverSound" type="AudioStreamPlayer" parent="ButtonContainer"]
+[node name="HoverSound" type="AudioStreamPlayer" parent="PauseMenuContainer"]
 stream = ExtResource("4_l860y")
 
-[node name="MarginContainer" type="MarginContainer" parent="ButtonContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="PauseMenuContainer"]
 process_mode = 3
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -66.0
-grow_horizontal = 0
-grow_vertical = 0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -81.5
+offset_top = -51.0
+offset_right = 81.5
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
 theme_override_constants/margin_right = 5
 theme_override_constants/margin_bottom = 5
 
-[node name="VBoxContainer" type="VBoxContainer" parent="ButtonContainer/MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenuContainer/MarginContainer"]
 layout_mode = 2
 
-[node name="PauseButton" type="Button" parent="ButtonContainer/MarginContainer/VBoxContainer"]
-layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("2_h8hf1")
-text = "Toggle pause"
-
-[node name="RetryButton" type="Button" parent="ButtonContainer/MarginContainer/VBoxContainer"]
+[node name="BackButton" type="Button" parent="PauseMenuContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_h8hf1")
-text = "Retry"
+text = "Back"
 
-[node name="QuitButton" type="Button" parent="ButtonContainer/MarginContainer/VBoxContainer"]
+[node name="RetryButton" type="Button" parent="PauseMenuContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_h8hf1")
+text = "Restart level"
+
+[node name="ShowObjectiveButton" type="Button" parent="PauseMenuContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme_override_constants/outline_size = 2
+theme_override_fonts/font = ExtResource("2_h8hf1")
+text = "Show objective"
+
+[node name="QuitButton" type="Button" parent="PauseMenuContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("2_h8hf1")
 text = "Quit to menu"
 
-[connection signal="mouse_entered" from="ButtonContainer/MarginContainer/VBoxContainer/PauseButton" to="ButtonContainer" method="_on_pause_button_mouse_entered"]
-[connection signal="pressed" from="ButtonContainer/MarginContainer/VBoxContainer/PauseButton" to="ButtonContainer" method="_on_pause_button_pressed"]
-[connection signal="mouse_entered" from="ButtonContainer/MarginContainer/VBoxContainer/RetryButton" to="ButtonContainer" method="_on_retry_button_mouse_entered"]
-[connection signal="pressed" from="ButtonContainer/MarginContainer/VBoxContainer/RetryButton" to="ButtonContainer" method="_on_retry_button_pressed"]
-[connection signal="mouse_entered" from="ButtonContainer/MarginContainer/VBoxContainer/QuitButton" to="ButtonContainer" method="_on_quit_button_mouse_entered"]
-[connection signal="pressed" from="ButtonContainer/MarginContainer/VBoxContainer/QuitButton" to="ButtonContainer" method="_on_quit_button_pressed"]
+[connection signal="hiding" from="PauseMenuContainer" to="." method="_on_pause_menu_container_hiding"]
+[connection signal="showing" from="PauseMenuContainer" to="." method="_on_pause_menu_container_showing"]
+[connection signal="visibility_changed" from="PauseMenuContainer" to="PauseMenuContainer" method="_on_visibility_changed"]
+[connection signal="mouse_entered" from="PauseMenuContainer/MarginContainer/VBoxContainer/BackButton" to="PauseMenuContainer" method="_on_back_button_mouse_entered"]
+[connection signal="pressed" from="PauseMenuContainer/MarginContainer/VBoxContainer/BackButton" to="PauseMenuContainer" method="_on_back_button_pressed"]
+[connection signal="mouse_entered" from="PauseMenuContainer/MarginContainer/VBoxContainer/RetryButton" to="PauseMenuContainer" method="_on_retry_button_mouse_entered"]
+[connection signal="pressed" from="PauseMenuContainer/MarginContainer/VBoxContainer/RetryButton" to="PauseMenuContainer" method="_on_retry_button_pressed"]
+[connection signal="mouse_entered" from="PauseMenuContainer/MarginContainer/VBoxContainer/ShowObjectiveButton" to="PauseMenuContainer" method="_on_show_objective_button_mouse_entered"]
+[connection signal="pressed" from="PauseMenuContainer/MarginContainer/VBoxContainer/ShowObjectiveButton" to="PauseMenuContainer" method="_on_show_objective_button_pressed"]
+[connection signal="mouse_entered" from="PauseMenuContainer/MarginContainer/VBoxContainer/QuitButton" to="PauseMenuContainer" method="_on_quit_button_mouse_entered"]
+[connection signal="pressed" from="PauseMenuContainer/MarginContainer/VBoxContainer/QuitButton" to="PauseMenuContainer" method="_on_quit_button_pressed"]

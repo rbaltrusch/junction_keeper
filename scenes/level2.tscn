@@ -27,8 +27,9 @@ unique_name_in_owner = true
 [node name="TimerLabelContainer" parent="." instance=ExtResource("4_6ep0u")]
 offset_right = 100.0
 
-[node name="Level2Objective" parent="." instance=ExtResource("6_yqkch")]
+[node name="Objective" parent="." instance=ExtResource("6_yqkch")]
 process_mode = 3
+initial_position = 2
 
 [node name="CompleteLevelPopup" parent="." instance=ExtResource("5_alqfr")]
 visible = false
@@ -41,7 +42,7 @@ visible = false
 [node name="CameraManager" parent="." instance=ExtResource("10_bo4dx")]
 size = Vector2i(400, 300)
 
-[connection signal="about_to_popup" from="Level2Objective" to="." method="_on_level_2_objective_about_to_popup"]
-[connection signal="popup_hide" from="Level2Objective" to="." method="_on_level_2_objective_popup_hide"]
+[connection signal="about_to_popup" from="Objective" to="." method="_on_level_2_objective_about_to_popup"]
+[connection signal="popup_hide" from="Objective" to="." method="_on_level_2_objective_popup_hide"]
 [connection signal="popup_hide" from="CompleteLevelPopup" to="." method="_on_complete_level_popup_popup_hide"]
 [connection signal="popup_hide" from="LoseLevelPopup" to="." method="_on_lose_level_popup_popup_hide"]

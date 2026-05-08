@@ -3,6 +3,8 @@ extends Node2D
 @onready var world = $World
 @onready var timer_label_container = $TimerLabelContainer
 @onready var complete_level_popup = $CompleteLevelPopup
+@onready var objective_popup = $Objective
+@onready var gui = $Gui
 
 const TARGET_SCORE = 350  # TODO should also apply to objective popup
 const TIME_LIMIT_SECONDS = 180
@@ -13,6 +15,7 @@ var lost: bool = false
 
 func _ready() -> void:
 	get_tree().paused = true
+	objective_popup.add_to_group("objective")
 	world.updated_score.connect(func(score, increase):
 		if score >= TARGET_SCORE and level_time <= TIME_LIMIT_SECONDS:
 			complete_level()
@@ -42,7 +45,7 @@ func _on_complete_level_popup_popup_hide() -> void:
 	get_tree().change_scene_to_file("res://scenes/level_select_menu.tscn")
 
 func _on_level_2_objective_popup_hide() -> void:
-	get_tree().paused = false
+	get_tree().paused = gui.showing_pause_menu
 
 func _on_level_2_objective_about_to_popup() -> void:
 	get_tree().paused = true

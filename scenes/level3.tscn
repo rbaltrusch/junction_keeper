@@ -28,11 +28,11 @@ unique_name_in_owner = true
 offset_right = 100.0
 initial_time = 300
 
-[node name="Level3Objective" parent="." instance=ExtResource("6_6lxtr")]
+[node name="Objective" parent="." instance=ExtResource("6_6lxtr")]
 process_mode = 3
-initial_position = 0
-position = Vector2i(120, 36)
-size = Vector2i(400, 5799)
+initial_position = 2
+size = Vector2i(400, 260)
+wrap_controls = false
 
 [node name="CompleteLevelPopup" parent="." instance=ExtResource("5_6qt4k")]
 visible = false
@@ -45,7 +45,7 @@ visible = false
 [node name="CameraManager" parent="." instance=ExtResource("9_rupth")]
 size = Vector2i(400, 300)
 
-[connection signal="about_to_popup" from="Level3Objective" to="." method="_on_level_3_objective_about_to_popup"]
-[connection signal="popup_hide" from="Level3Objective" to="." method="_on_level_3_objective_popup_hide"]
+[connection signal="about_to_popup" from="Objective" to="." method="_on_level_3_objective_about_to_popup"]
+[connection signal="popup_hide" from="Objective" to="." method="_on_level_3_objective_popup_hide"]
 [connection signal="popup_hide" from="CompleteLevelPopup" to="." method="_on_complete_level_popup_popup_hide"]
 [connection signal="popup_hide" from="LoseLevelPopup" to="." method="_on_lose_level_popup_popup_hide"]
