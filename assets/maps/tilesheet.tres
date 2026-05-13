@@ -1,10 +1,16 @@
-[gd_resource type="TileSet" load_steps=3 format=3 uid="uid://bkashjtrv8lu"]
+[gd_resource type="TileSet" load_steps=5 format=3 uid="uid://bkashjtrv8lu"]
 
 [ext_resource type="Texture2D" uid="uid://gvlkeh1pcsef" path="res://assets/sprites/tilesheet.png" id="1"]
 
+[sub_resource type="TileMapPattern" id="TileMapPattern_fkboa"]
+tile_data = PackedInt32Array(0, 262144, 5, 65537, 327680, 6)
+
+[sub_resource type="TileMapPattern" id="TileMapPattern_kd8fu"]
+tile_data = PackedInt32Array(65536, 262144, 6, 1, 327680, 5)
+
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_fkboa"]
 texture = ExtResource("1")
-0:0/next_alternative_id = 8
+0:0/next_alternative_id = 10
 0:0/0 = 0
 0:0/1 = 1
 0:0/1/flip_h = true
@@ -1360,3 +1366,5 @@ custom_data_layer_1/type = 1
 custom_data_layer_2/name = "is_crossroads"
 custom_data_layer_2/type = 1
 sources/0 = SubResource("TileSetAtlasSource_fkboa")
+pattern_0 = SubResource("TileMapPattern_fkboa")
+pattern_1 = SubResource("TileMapPattern_kd8fu")
