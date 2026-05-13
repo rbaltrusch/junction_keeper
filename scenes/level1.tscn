@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://bj2bp27uakaj6"]
+[gd_scene load_steps=11 format=3 uid="uid://bj2bp27uakaj6"]
 
 [ext_resource type="Script" uid="uid://bffq2a44qd3e5" path="res://scenes/level_1.gd" id="1_m7ahb"]
 [ext_resource type="PackedScene" uid="uid://dck8kv3i45m2" path="res://scenes/game_scene.tscn" id="1_wwpf4"]
@@ -8,6 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://v0kkngkmqy0v" path="res://components/lose_level_popup.tscn" id="6_6sh32"]
 [ext_resource type="PackedScene" uid="uid://bybfo5b68qdjc" path="res://components/game_gui.tscn" id="7_ejswk"]
 [ext_resource type="PackedScene" uid="uid://b4lnsbmncab8v" path="res://components/camera_manager.tscn" id="8_bbk5w"]
+[ext_resource type="PackedScene" uid="uid://dwbohm0jryk3l" path="res://components/wind_spawner.tscn" id="9_conm7"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_bbk5w"]
+light_mode = 1
 
 [node name="Level" type="Node2D"]
 self_modulate = Color(1, 1, 1, 0)
@@ -18,9 +22,12 @@ unique_name_in_owner = true
 initial_amount_of_trains = 2
 replacement_train_spawn_chance_per_second = 0.3
 point_loss_on_crash = -35
+day_length_seconds = 600
 
 [node name="TileMapLayer" parent="." instance=ExtResource("2_m7ahb")]
 unique_name_in_owner = true
+light_mask = 0
+material = SubResource("CanvasItemMaterial_bbk5w")
 
 [node name="Objective" parent="." instance=ExtResource("4_dwgg1")]
 process_mode = 3
@@ -36,6 +43,9 @@ visible = false
 
 [node name="CameraManager" parent="." instance=ExtResource("8_bbk5w")]
 size = Vector2i(400, 300)
+
+[node name="WindSpawner" parent="." instance=ExtResource("9_conm7")]
+chance_of_wind_gust_per_second = 0.075
 
 [connection signal="about_to_popup" from="Objective" to="." method="_on_level_1_objective_about_to_popup"]
 [connection signal="popup_hide" from="Objective" to="." method="_on_level_1_objective_popup_hide"]

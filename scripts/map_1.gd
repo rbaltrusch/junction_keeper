@@ -2,6 +2,10 @@ extends Node2D
 
 const Train = preload("res://components/train.tscn")
 const ScoreManager = preload("res://scripts/score_manager.gd")
+const SmokeParticleEmitter = preload("res://components/station_smoke.tscn")
+const TreeScene = preload("res://components/tree.tscn")
+const Grass = preload("res://components/grass.tscn")
+const Station = preload("res://components/station.tscn")
 
 signal speed_updated(speed)
 signal updated_score(score, increase)
@@ -13,10 +17,14 @@ signal train_crashed(train1, train2)
 @export var replacement_train_spawn_chance_per_second: float = 0.1
 @export var speed: float = 1
 @export var point_loss_on_crash: int = 75
+@export var day_length_seconds: int = 1
+@export var tree_spawn_density: float = 0.05
+@export var grass_spawn_density: float = 1
 
 @onready var tilemap = %TileMapLayer
 @onready var highlight_map = $HighlightTileMapLayer
 @onready var signal_map = $SignalTileMapLayer
+@onready var sun = $Sun
 @onready var decrease_points_sound = $DecreasePointsSound
 @onready var increase_points_sound = $IncreasePointsSound
 @onready var brake_sound = $BrakeSound
@@ -25,6 +33,7 @@ signal train_crashed(train1, train2)
 @onready var start_train_sound = $StartTrainSound
 @onready var set_signal_sound = $SetSignalSound
 
+const SCREEN_SIZE = Vector2i(640, 360)
 const TILE_SIZE = 16
 const FPS = 60
 
@@ -42,12 +51,17 @@ class Trajectory:
 		self.start = start
 		self.end = end
 
+func _determine_station_tiles() -> Array[Vector2i]:
+	return tilemap.get_used_cells().filter(func(cell): return tilemap.get_cell_tile_data(cell).get_custom_data("is_station"))
 
-func _find_station_rails() -> void:
-	for cell in tilemap.get_used_cells():
-		if not tilemap.get_cell_tile_data(cell).get_custom_data("is_station"):
-			continue
-
+func spawn_stations(station_tiles: Array[Vector2i]) -> void:
+	for tile in station_tiles:
+		var station = Station.instantiate()
+		station.position = tilemap.map_to_local(tile)
+		add_child(station)
+	
+func _find_station_rails(station_tiles: Array[Vector2i]) -> void:
+	for cell in station_tiles:
 		var neighbours = [
 			cell + Vector2i.RIGHT,
 			cell + Vector2i.LEFT,
@@ -58,6 +72,69 @@ func _find_station_rails() -> void:
 			var data: TileData = tilemap.get_cell_tile_data(neighbour)
 			if data and data.get_custom_data("is_target"):
 				station_rails.append(neighbour)
+
+func _determine_placeable_tree_spots() -> Array[Vector2i]:
+	const STEP = 2
+	const NO_TILE = -1
+
+	var tiles_with_left_side_clear: Dictionary[Vector2i, bool] = {}
+	var tiles_with_top_side_clear: Dictionary[Vector2i, bool] = {}
+
+	var suitable_spawn_tiles: Array[Vector2i] = []
+	for x in range(1, SCREEN_SIZE.x / TILE_SIZE, STEP):
+		for y in range(1, SCREEN_SIZE.y / TILE_SIZE, STEP):
+			var tile = Vector2i(x, y)
+			if tilemap.get_cell_source_id(tile) != NO_TILE:
+				continue  # cell used up by tilemap
+
+			var left_side_clear = tiles_with_left_side_clear.get(tile)
+			var top_side_clear = tiles_with_top_side_clear.get(tile)
+			if left_side_clear == false or top_side_clear == false:
+				continue  # top or left are occupied
+
+			var neighbour_tile_vacancy = [
+				tilemap.get_cell_source_id(tile - Vector2i(-1, -1)) == NO_TILE,
+				tilemap.get_cell_source_id(tile - Vector2i(-1, 0)) == NO_TILE,
+				tilemap.get_cell_source_id(tile - Vector2i(-1, 1)) == NO_TILE,
+				tilemap.get_cell_source_id(tile - Vector2i(0, -1)) == NO_TILE,
+				tilemap.get_cell_source_id(tile - Vector2i(0, 1)) == NO_TILE,
+				tilemap.get_cell_source_id(tile - Vector2i(1, -1)) == NO_TILE,
+				tilemap.get_cell_source_id(tile - Vector2i(1, 0)) == NO_TILE,
+				tilemap.get_cell_source_id(tile - Vector2i(1, 1)) == NO_TILE,
+			]
+
+			if neighbour_tile_vacancy.all(func(x): return x):
+				suitable_spawn_tiles.append(tile)
+
+			var next_tile = tile + Vector2i(STEP, STEP)
+			tiles_with_left_side_clear[next_tile] = neighbour_tile_vacancy.slice(5, 8).all(func(x): return x)
+			tiles_with_top_side_clear[next_tile] = [2, 4, 7].map(func(i): return neighbour_tile_vacancy[i]).all(func(x): return x)
+
+	return suitable_spawn_tiles
+
+
+func _get_random_half_tile_offset() -> Vector2i:
+	var random_offset = randi_range(-TILE_SIZE, TILE_SIZE) / 2
+	return Vector2i.ONE * random_offset
+
+func _spawn_trees(suitable_tree_tiles: Array[Vector2i]) -> void:
+	suitable_tree_tiles.shuffle()
+	var amount_of_trees_to_spawn = tree_spawn_density * suitable_tree_tiles.size()
+	for i in amount_of_trees_to_spawn:
+		var tree = TreeScene.instantiate()
+		var tile = suitable_tree_tiles[i]
+		tree.position = tilemap.map_to_local(tile + _get_random_half_tile_offset())
+		add_child(tree)
+
+func _spawn_grass(suitable_spawn_tiles: Array[Vector2i]) -> void:
+	suitable_spawn_tiles.shuffle()
+	var amount_of_grass_to_spawn = grass_spawn_density * suitable_spawn_tiles.size()
+	for i in amount_of_grass_to_spawn:
+		var grass = Grass.instantiate()
+		var tile = suitable_spawn_tiles[i]
+		grass.position = tilemap.map_to_local(tile + _get_random_half_tile_offset())
+		add_child(grass)
+
 
 func _create_random_trajectory(start: Vector2i) -> Trajectory:
 	#var start = station_rails.pick_random()
@@ -100,6 +177,10 @@ func add_train(spawn_point: Vector2i):
 		trains.remove_at(trains.find(train1))
 		train_crashed.emit(train1, train2)
 	)
+
+	#var smoke_particle_emitter = SmokeParticleEmitter.instantiate()
+	#train.add_child(smoke_particle_emitter)
+
 	trains.append(train)
 	train.z_index = 1
 	add_child(train)
@@ -114,6 +195,7 @@ func pick_spawn_points(amount: int) -> Array[Vector2i]:
 	return copy.slice(0, amount)
 
 func _ready() -> void:
+	sun.rise(day_length_seconds)
 	emit_speed_change()
 	score_manager = ScoreManager.new()
 	score_manager.point_loss_on_crash = point_loss_on_crash
@@ -122,7 +204,14 @@ func _ready() -> void:
 		var sound = decrease_points_sound if increase < 0 else increase_points_sound
 		sound.play()
 	)
-	_find_station_rails()
+
+	var suitable_tree_tiles = _determine_placeable_tree_spots()
+	_spawn_trees(suitable_tree_tiles)
+	_spawn_grass(suitable_tree_tiles)
+
+	var station_tiles = _determine_station_tiles()
+	spawn_stations(station_tiles)
+	_find_station_rails(station_tiles)
 	print(station_rails)
 	print("---")
 	pathfinder = Pathfinder.new(tilemap)

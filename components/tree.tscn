@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3 uid="uid://e4wk6th1qyit"]
+
+[ext_resource type="Script" uid="uid://cl1fis33863dy" path="res://components/tree.gd" id="1_ownwj"]
+[ext_resource type="Texture2D" uid="uid://baywv4byywadb" path="res://assets/sprites/tree_shake.png" id="2_ownwj"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ivudx"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ownwj"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lsje1"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(34, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_rbyaw"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(51, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ubqn8"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(68, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hdp4t"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(85, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pn341"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(102, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oj187"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(119, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ek1a3"]
+atlas = ExtResource("2_ownwj")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t7n30"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ivudx")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ownwj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lsje1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_rbyaw")
+}],
+"loop": false,
+"name": &"enter_wind",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ubqn8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_hdp4t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pn341")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oj187")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ek1a3")
+}],
+"loop": false,
+"name": &"exit_wind",
+"speed": 10.0
+}]
+
+[node name="Tree" type="Area2D"]
+z_index = 1
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_ownwj")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_t7n30")
+animation = &"exit_wind"
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="."]
+polygon = PackedVector2Array(-6, 3, -6, -1, -2, -5, 3, -8, 7, -1, 7, 4, 5, 6, -4, 6)

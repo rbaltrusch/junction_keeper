@@ -1,0 +1,96 @@
+[gd_scene load_steps=14 format=3 uid="uid://cjqhok4kjprgw"]
+
+[ext_resource type="Texture2D" uid="uid://bc8j15qyidi2f" path="res://assets/sprites/grass_sway.png" id="1_2xvj7"]
+[ext_resource type="Script" uid="uid://s643pstbof11" path="res://components/grass.gd" id="1_vtg2q"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vtg2q"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_eh6ji"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(17, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_plhrp"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(34, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mm8wn"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(51, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gw6vo"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(68, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2h5b3"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(85, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fww7x"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(102, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v3bkj"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(119, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8r71v"]
+atlas = ExtResource("1_2xvj7")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t7n30"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vtg2q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_eh6ji")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_plhrp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mm8wn")
+}],
+"loop": false,
+"name": &"enter_wind",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gw6vo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2h5b3")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fww7x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_v3bkj")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8r71v")
+}],
+"loop": false,
+"name": &"exit_wind",
+"speed": 10.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2xvj7"]
+size = Vector2(6, 5)
+
+[node name="Grass" type="Area2D"]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_vtg2q")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_t7n30")
+animation = &"enter_wind"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, 5.5)
+shape = SubResource("RectangleShape2D_2xvj7")

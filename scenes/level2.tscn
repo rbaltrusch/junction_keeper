@@ -1,4 +1,4 @@
-[gd_scene load_steps=10 format=3 uid="uid://fqrv7js82q8p"]
+[gd_scene load_steps=12 format=3 uid="uid://fqrv7js82q8p"]
 
 [ext_resource type="Script" uid="uid://qx0vvxbyqe4k" path="res://scenes/level_2.gd" id="1_2k3dv"]
 [ext_resource type="PackedScene" uid="uid://dck8kv3i45m2" path="res://scenes/game_scene.tscn" id="2_alqfr"]
@@ -8,7 +8,11 @@
 [ext_resource type="PackedScene" uid="uid://cebuhca1oeqpf" path="res://components/level_2_objective.tscn" id="6_yqkch"]
 [ext_resource type="PackedScene" uid="uid://v0kkngkmqy0v" path="res://components/lose_level_popup.tscn" id="7_6ep0u"]
 [ext_resource type="PackedScene" uid="uid://bybfo5b68qdjc" path="res://components/game_gui.tscn" id="8_hrcei"]
+[ext_resource type="PackedScene" uid="uid://dwbohm0jryk3l" path="res://components/wind_spawner.tscn" id="10_76toy"]
 [ext_resource type="PackedScene" uid="uid://b4lnsbmncab8v" path="res://components/camera_manager.tscn" id="10_bo4dx"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_xa7n4"]
+light_mode = 1
 
 [node name="Level" type="Node2D"]
 self_modulate = Color(1, 1, 1, 0)
@@ -20,12 +24,15 @@ can_spawn_more_trains = true
 train_spawn_chance_per_second = 0.017
 speed = 1.2
 point_loss_on_crash = -75
+day_length_seconds = 180
+tree_spawn_density = 0.1
 
 [node name="TileMapLayer" parent="." instance=ExtResource("4_hrcei")]
 unique_name_in_owner = true
+light_mask = 0
+material = SubResource("CanvasItemMaterial_xa7n4")
 
 [node name="TimerLabelContainer" parent="." instance=ExtResource("4_6ep0u")]
-offset_right = 100.0
 
 [node name="Objective" parent="." instance=ExtResource("6_yqkch")]
 process_mode = 3
@@ -41,6 +48,9 @@ visible = false
 
 [node name="CameraManager" parent="." instance=ExtResource("10_bo4dx")]
 size = Vector2i(400, 300)
+
+[node name="WindSpawner" parent="." instance=ExtResource("10_76toy")]
+chance_of_wind_gust_per_second = 0.075
 
 [connection signal="about_to_popup" from="Objective" to="." method="_on_level_2_objective_about_to_popup"]
 [connection signal="popup_hide" from="Objective" to="." method="_on_level_2_objective_popup_hide"]
