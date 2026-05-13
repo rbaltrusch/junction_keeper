@@ -2,20 +2,33 @@ new todos
 
 replace temp sounds (e.g. points)
 
+shader
+
 particles
+    foreground
+    train running
+
+flip trains properly including lights and particles
+grace period of train doing nothing
+particles for train spawning
+points label font size animation on point gain
+station size animation on train arrival
+
+screen transitions
+moving rails in main menu
+
 save file
 
 trains get faster while playing
 town should grow while playing?
 
-"Show objective" button
 Do not show objective again upon retry
 
 highlight train target tile differently
 reversing train should arrive properly at target
 reversing train should reverse immediately
 
-main menu buttons not working after coming back to it
+win sound should not play more than once after having already won
 
 options menu:
     fullscreen
@@ -32,8 +45,14 @@ signal allowance (only set amount of signals, maybe regenerating over time? "sig
 
 Very rarely a train can end up getting confused while reversing, going completely off-track and disappearing into the bushes…
 
+not so important:
+    grass can spawn under rails
+    trees sometimes spawn somewhat overlapping rails (due to random spawn offset) when spawning a tile below rail
+
 later:
     remove shake debug controls + debug script
+    remove debug zoom controls
+    remove debug wind controls
 
 --------
 
@@ -114,6 +133,19 @@ done:
     x move buttons to pause menu
 
     x complete level screen
+
+    x wind makes trains crash because of _on_area_entered !!
+    x "Show objective" button
+    x lighting
+
+    x main menu buttons not working after coming back to it
+
+    x grass
+    x trees
+    x wind
+
+    x train smoke particles
+
 
 --------------
 signal theme brainstorming
