@@ -1,8 +1,8 @@
-extends MarginContainer
+extends CanvasLayer
 
 @export var initial_time: int = 180
 
-@onready var label = $TimeLabel
+@onready var label = $TimerLabelContainer/TimeLabel
 
 func _ready() -> void:
 	update_time(initial_time)

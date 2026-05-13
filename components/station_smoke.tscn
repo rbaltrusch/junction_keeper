@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://clxre6uj5h7yu"]
+
+[ext_resource type="Texture2D" uid="uid://dj15j676wm0wh" path="res://assets/sprites/smoke_animation.png" id="1_gidch"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_q0m8v"]
+particles_animation = true
+particles_anim_h_frames = 10
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[node name="StationSmoke" type="CPUParticles2D"]
+material = SubResource("CanvasItemMaterial_q0m8v")
+amount = 5
+texture = ExtResource("1_gidch")
+gravity = Vector2(0, -10)
+anim_speed_min = 0.5
+anim_speed_max = 1.5

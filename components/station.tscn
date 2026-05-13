@@ -1,0 +1,137 @@
+[gd_scene load_steps=12 format=3 uid="uid://b6h3ocoixeffn"]
+
+[ext_resource type="PackedScene" uid="uid://clxre6uj5h7yu" path="res://components/station_smoke.tscn" id="1_s4tqi"]
+[ext_resource type="Texture2D" uid="uid://ckhfcaielrk57" path="res://assets/sprites/station.png" id="2_5w8ao"]
+[ext_resource type="Script" uid="uid://dayedmosn7pwl" path="res://components/station_light.gd" id="3_5w8ao"]
+
+[sub_resource type="Gradient" id="Gradient_s4tqi"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_5w8ao"]
+gradient = SubResource("Gradient_s4tqi")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0.1)
+
+[sub_resource type="Animation" id="Animation_s4tqi"]
+resource_name = "flicker"
+length = 0.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.15, 0.2),
+"transitions": PackedFloat32Array(1, 3.03143, 0.435275, 1),
+"update": 0,
+"values": [1.0, 0.95, 0.95, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_5w8ao"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:texture_scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [1.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_vsgwt"]
+_data = {
+&"RESET": SubResource("Animation_5w8ao"),
+&"flicker": SubResource("Animation_s4tqi")
+}
+
+[sub_resource type="Animation" id="Animation_vsgwt"]
+resource_name = "flicker"
+length = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:percentage_done")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.05, 0.1),
+"transitions": PackedFloat32Array(1, 0.535887, 1.68179),
+"update": 0,
+"values": [0.0, 1.0, 0.0]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FlickerTimer")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [-1],
+"method": &"start"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_x1dj6"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:percentage_done")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_x1dj6"]
+_data = {
+&"RESET": SubResource("Animation_x1dj6"),
+&"flicker": SubResource("Animation_vsgwt")
+}
+
+[node name="Station" type="Node2D"]
+z_index = 100
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_5w8ao")
+
+[node name="StationSmoke" parent="." instance=ExtResource("1_s4tqi")]
+position = Vector2(2, -16)
+amount = 2
+lifetime = 1.8
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(1, 1, 0.74902, 1)
+energy = 1.2
+shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 1.0
+texture = SubResource("GradientTexture2D_5w8ao")
+height = 10.0
+script = ExtResource("3_5w8ao")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="PointLight2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_vsgwt")
+}
+
+[node name="FlickerTimer" type="Timer" parent="PointLight2D"]
+wait_time = 0.1
+autostart = true
+
+[node name="AnimationPlayer2" type="AnimationPlayer" parent="PointLight2D"]
+libraries = {
+&"": SubResource("AnimationLibrary_x1dj6")
+}

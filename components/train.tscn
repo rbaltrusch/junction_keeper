@@ -3,24 +3,26 @@
 [ext_resource type="Script" uid="uid://poey8kmgmxga" path="res://components/train.gd" id="1_vc7ua"]
 [ext_resource type="Texture2D" uid="uid://dpk5leuvdrwe6" path="res://assets/sprites/train.png" id="1_xkuki"]
 [ext_resource type="Script" uid="uid://bu8siuypqp1na" path="res://components/train_area_collider.gd" id="3_saieo"]
-[ext_resource type="AudioStream" uid="uid://bmr5jvq8d1vp" path="res://assets/sounds/Explosion1.wav" id="4_67c3a"]
-[ext_resource type="AudioStream" uid="uid://d02d1fdhentgh" path="res://assets/sounds/Explosion2.wav" id="5_pfjwm"]
-[ext_resource type="AudioStream" uid="uid://ba53csjnd23d5" path="res://assets/sounds/Explosion3.wav" id="6_y0no6"]
-[ext_resource type="AudioStream" uid="uid://dlcmi8plbpln1" path="res://assets/sounds/Explosion4.wav" id="7_b427w"]
-[ext_resource type="AudioStream" uid="uid://drch3leny02qy" path="res://assets/sounds/Explosion5.wav" id="8_frvwb"]
+[ext_resource type="PackedScene" uid="uid://clxre6uj5h7yu" path="res://components/station_smoke.tscn" id="5_owtc0"]
 [ext_resource type="AudioStream" uid="uid://cob6ppyx7cwh5" path="res://assets/sounds/crash.wav" id="9_pfjwm"]
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_pfjwm"]
+closed = false
+polygon = PackedVector2Array(-8, 8, 7, 8)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_37lpb"]
+closed = false
+cull_mode = 1
+polygon = PackedVector2Array(-7, -7, -7, 8)
+
+[sub_resource type="OccluderPolygon2D" id="OccluderPolygon2D_owtc0"]
+closed = false
+cull_mode = 1
+polygon = PackedVector2Array(7, 9, 7, 1)
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_vc7ua"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_saieo"]
-
-[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_kujv6"]
-streams_count = 5
-stream_0/stream = ExtResource("4_67c3a")
-stream_1/stream = ExtResource("5_pfjwm")
-stream_2/stream = ExtResource("6_y0no6")
-stream_3/stream = ExtResource("7_b427w")
-stream_4/stream = ExtResource("8_frvwb")
 
 [sub_resource type="Animation" id="Animation_pfjwm"]
 length = 0.001
@@ -53,25 +55,11 @@ tracks/1/keys = {
 resource_name = "crash"
 tracks/0/type = "method"
 tracks/0/imported = false
-tracks/0/enabled = false
-tracks/0/path = NodePath("CrashSoundOld")
+tracks/0/enabled = true
+tracks/0/path = NodePath(".")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0.0666667),
-"transitions": PackedFloat32Array(1),
-"values": [{
-"args": [0.0],
-"method": &"play"
-}]
-}
-tracks/1/type = "method"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath(".")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
 "times": PackedFloat32Array(1),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -79,13 +67,13 @@ tracks/1/keys = {
 "method": &"queue_free"
 }]
 }
-tracks/2/type = "method"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("CrashSound")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CrashSound")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "values": [{
@@ -93,25 +81,25 @@ tracks/2/keys = {
 "method": &"play"
 }]
 }
-tracks/3/type = "value"
-tracks/3/imported = false
-tracks/3/enabled = true
-tracks/3/path = NodePath(".:rotation")
-tracks/3/interp = 1
-tracks/3/loop_wrap = true
-tracks/3/keys = {
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:rotation")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
 "times": PackedFloat32Array(0, 1),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
 "values": [0.0, 12.5664]
 }
-tracks/4/type = "value"
-tracks/4/imported = false
-tracks/4/enabled = true
-tracks/4/path = NodePath(".:scale")
-tracks/4/interp = 1
-tracks/4/loop_wrap = true
-tracks/4/keys = {
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath(".:scale")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
 "times": PackedFloat32Array(0.4, 0.966667),
 "transitions": PackedFloat32Array(1, 1),
 "update": 0,
@@ -124,12 +112,35 @@ _data = {
 &"crash": SubResource("Animation_67c3a")
 }
 
+[sub_resource type="Gradient" id="Gradient_s4tqi"]
+offsets = PackedFloat32Array(0, 0.814815)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_owtc0"]
+gradient = SubResource("Gradient_s4tqi")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="Train" type="RigidBody2D"]
 gravity_scale = 0.0
 script = ExtResource("1_vc7ua")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
 texture = ExtResource("1_xkuki")
+
+[node name="LightOccluder2DBottom" type="LightOccluder2D" parent="Sprite2D"]
+occluder = SubResource("OccluderPolygon2D_pfjwm")
+
+[node name="LightOccluder2DLeft" type="LightOccluder2D" parent="Sprite2D"]
+occluder = SubResource("OccluderPolygon2D_37lpb")
+
+[node name="LightOccluder2DRight" type="LightOccluder2D" parent="Sprite2D"]
+occluder = SubResource("OccluderPolygon2D_owtc0")
+
+[node name="StationSmoke" parent="Sprite2D" instance=ExtResource("5_owtc0")]
+position = Vector2(7, -14)
 
 [node name="WaitTimer" type="Timer" parent="."]
 wait_time = 3.0
@@ -143,19 +154,8 @@ scale = Vector2(0.7, 0.7)
 shape = SubResource("CircleShape2D_vc7ua")
 debug_color = Color(0.156863, 0.262745, 0.388235, 1)
 
-[node name="ColorRect" type="ColorRect" parent="Area2D/CollisionShape2D"]
-visible = false
-offset_left = -8.57143
-offset_top = -10.0
-offset_right = 9.42857
-offset_bottom = 8.0
-
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_saieo")
-
-[node name="CrashSoundOld" type="AudioStreamPlayer" parent="."]
-stream = SubResource("AudioStreamRandomizer_kujv6")
-volume_db = -6.0
 
 [node name="CrashSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("9_pfjwm")
@@ -164,6 +164,26 @@ stream = ExtResource("9_pfjwm")
 libraries = {
 &"": SubResource("AnimationLibrary_pfjwm")
 }
+
+[node name="PointLight2DFront" type="PointLight2D" parent="."]
+position = Vector2(8, 1)
+color = Color(1, 1, 0.74902, 1)
+energy = 1.2
+shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 1.0
+texture = SubResource("GradientTexture2D_owtc0")
+height = 10.0
+
+[node name="PointLight2DTop" type="PointLight2D" parent="."]
+position = Vector2(-4, -6)
+color = Color(1, 1, 0.74902, 1)
+energy = 0.9
+shadow_enabled = true
+shadow_filter = 1
+shadow_filter_smooth = 1.0
+texture = SubResource("GradientTexture2D_owtc0")
+height = 10.0
 
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

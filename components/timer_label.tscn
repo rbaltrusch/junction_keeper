@@ -3,14 +3,16 @@
 [ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="1_4swdu"]
 [ext_resource type="Script" uid="uid://dho57jwstrsy2" path="res://components/timer_label.gd" id="1_y4mh0"]
 
-[node name="TimerLabelContainer" type="MarginContainer"]
+[node name="CanvasLayer" type="CanvasLayer"]
+script = ExtResource("1_y4mh0")
+
+[node name="TimerLabelContainer" type="MarginContainer" parent="."]
 offset_right = 122.0
 offset_bottom = 20.0
 theme_override_constants/margin_left = 5
 theme_override_constants/margin_top = 5
-script = ExtResource("1_y4mh0")
 
-[node name="TimeLabel" type="Label" parent="."]
+[node name="TimeLabel" type="Label" parent="TimerLabelContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
 theme_override_constants/outline_size = 2
