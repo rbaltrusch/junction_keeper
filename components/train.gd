@@ -34,6 +34,7 @@ var min_speed: float:
 
 @onready var wait_timer = $WaitTimer
 @onready var animation = $AnimationPlayer
+@onready var sprite = $Sprite2D
 
 const TILE_SIZE = 16
 const TILE_LATCHON_THRESHOLD = 0.1
@@ -56,6 +57,7 @@ func _process(delta: float) -> void:
 
 	if state == State.EN_ROUTE:
 		follow_path(delta)
+		flip_sprite_if_needed()
 
 func follow_path(delta):
 	if path.size() == 0:
@@ -113,6 +115,15 @@ func follow_path(delta):
 		var index_increase = 1 if direction == Direction.FORWARD else -1
 		#print("index increase ", path_index + index_increase, " ", index_increase, "new target ", path[clamp(path_index + index_increase, 0, path.size() - 1)])
 		path_index += index_increase
+
+func flip_sprite_if_needed():
+	if not path:
+		return
+
+	var target = (Vector2(path[path.size() - 1]) + TILE_OFFSET) * TILE_SIZE
+	var angle = global_position.angle_to(target)
+	sprite.flip_h = angle >= 0 #angle >= -PI/2 or angle <= PI/2
+	print(self, "train angle to target", angle)
 
 func update_path(new_path: Array[Vector2i]):
 	if new_path == path:
