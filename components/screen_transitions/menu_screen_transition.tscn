@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://d0dn7yh3uppvg"]
+
+[ext_resource type="Script" uid="uid://be4xdqpetyvcf" path="res://components/screen_transitions/menu_screen_transition.gd" id="1_mfe4l"]
+
+[node name="TransitionParticleSpawner" type="Node2D"]
+process_mode = 3
+script = ExtResource("1_mfe4l")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 0.5

@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+const ScreenTransition = preload("res://components/screen_transitions/menu_screen_transition.tscn")
+
 signal showing
 signal hiding
 
@@ -23,8 +25,13 @@ func _on_show_objective_button_pressed() -> void:
 	objective_popup.show()
 
 func _on_quit_button_pressed() -> void:
-	AudioController.play_main_menu_music()
-	get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	AudioController.fade_out_music(0.5)
+	var transition = ScreenTransition.instantiate()
+	transition.finished.connect(func():
+		AudioController.play_main_menu_music()
+		get_tree().change_scene_to_file("res://scenes/main_menu.tscn")
+	)
+	add_child(transition)
 
 func _on_retry_button_mouse_entered() -> void:
 	hover_sound.play()

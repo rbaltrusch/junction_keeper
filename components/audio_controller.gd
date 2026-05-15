@@ -61,7 +61,7 @@ func play_level_music():
 	level_music.play()
 
 func play_main_menu_music():
-	AudioController.fade_out_music(0.2)
-	await fully_stopped
+	if is_fading:
+		await fully_stopped
 	passing_train.play()
 	main_menu_music.play()

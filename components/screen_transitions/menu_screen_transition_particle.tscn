@@ -1,0 +1,25 @@
+[gd_scene load_steps=5 format=3 uid="uid://b0ve24bmkuxn3"]
+
+[ext_resource type="Texture2D" uid="uid://ddly2ka1m3k50" path="res://assets/sprites/transition_spiral.png" id="1_aj72g"]
+
+[sub_resource type="Curve" id="Curve_cv8o4"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qy2lt"]
+curve = SubResource("Curve_cv8o4")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5og5b"]
+particle_flag_disable_z = true
+spread = 0.0
+gravity = Vector3(0, 0, 0)
+scale_min = 4.0
+scale_max = 4.0
+scale_curve = SubResource("CurveTexture_qy2lt")
+
+[node name="TransitionParticle" type="GPUParticles2D"]
+top_level = true
+amount = 1
+texture = ExtResource("1_aj72g")
+lifetime = 0.5
+process_material = SubResource("ParticleProcessMaterial_5og5b")

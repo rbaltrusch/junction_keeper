@@ -44,16 +44,17 @@ grow_horizontal = 1
 [node name="HoverSound" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("2_cxc3u")
 
-[node name="MarginContainer" type="MarginContainer" parent="."]
-layout_mode = 1
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer"]
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -239.0
+offset_left = -285.5
 offset_top = -40.0
-offset_right = 240.0
+offset_right = 286.5
 offset_bottom = 250.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -62,61 +63,61 @@ theme_override_constants/margin_top = 50
 theme_override_constants/margin_right = 50
 theme_override_constants/margin_bottom = 50
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MarginContainer"]
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/MarginContainer"]
 layout_mode = 2
 
-[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer/VBoxContainer"]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 custom_minimum_size = Vector2(0, 100)
 layout_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 
-[node name="Level1Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer"]
+[node name="Level1Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer"]
 layout_mode = 2
 theme = ExtResource("5_jq82j")
 text = "Level 1"
 
-[node name="MarginContainer2" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="MarginContainer2" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 
-[node name="Level2Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2"]
+[node name="Level2Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2"]
 layout_mode = 2
 theme = ExtResource("5_jq82j")
 text = "Level 2"
 
-[node name="MarginContainer3" type="MarginContainer" parent="MarginContainer/VBoxContainer/HBoxContainer"]
+[node name="MarginContainer3" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_right = 20
 
-[node name="Level3Button" type="Button" parent="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer3"]
+[node name="Level3Button" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer3"]
 layout_mode = 2
 theme = ExtResource("5_jq82j")
 text = "Level 3"
 alignment = 0
 
-[node name="MarginContainer" type="MarginContainer" parent="MarginContainer/VBoxContainer"]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_constants/margin_left = 145
 theme_override_constants/margin_top = 20
 theme_override_constants/margin_right = 149
 theme_override_constants/margin_bottom = 5
 
-[node name="BackButton" type="Button" parent="MarginContainer/VBoxContainer/MarginContainer"]
+[node name="BackButton" type="Button" parent="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer"]
 layout_mode = 2
 theme = ExtResource("5_jq82j")
 text = "Back"
 
-[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Level1Button" to="." method="_on_level_1_button_mouse_entered"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Level1Button" to="." method="_on_level_1_button_pressed"]
-[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/Level2Button" to="." method="_on_level_2_button_mouse_entered"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/Level2Button" to="." method="_on_level_2_button_pressed"]
-[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer3/Level3Button" to="." method="_on_level_3_button_mouse_entered"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/HBoxContainer/MarginContainer3/Level3Button" to="." method="_on_level_3_button_pressed"]
-[connection signal="mouse_entered" from="MarginContainer/VBoxContainer/MarginContainer/BackButton" to="." method="_on_back_button_mouse_entered"]
-[connection signal="pressed" from="MarginContainer/VBoxContainer/MarginContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Level1Button" to="." method="_on_level_1_button_mouse_entered"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer/Level1Button" to="." method="_on_level_1_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/Level2Button" to="." method="_on_level_2_button_mouse_entered"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer2/Level2Button" to="." method="_on_level_2_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer3/Level3Button" to="." method="_on_level_3_button_mouse_entered"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/HBoxContainer/MarginContainer3/Level3Button" to="." method="_on_level_3_button_pressed"]
+[connection signal="mouse_entered" from="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer/BackButton" to="." method="_on_back_button_mouse_entered"]
+[connection signal="pressed" from="CanvasLayer/MarginContainer/VBoxContainer/MarginContainer/BackButton" to="." method="_on_back_button_pressed"]
