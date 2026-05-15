@@ -1,5 +1,8 @@
 extends Control
 
+const LevelSelect = preload("res://scenes/level_select_menu.tscn")
+
+@onready var menu_background: Node2D = $MenuBackground
 @onready var hover_sound = $HoverSound
 
 func _ready() -> void:
