@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://bien8mu16mdlb"]
+[gd_scene load_steps=9 format=3 uid="uid://bien8mu16mdlb"]
 
 [ext_resource type="Script" uid="uid://c5xduihu2plis" path="res://scenes/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="1_l6cm7"]
 [ext_resource type="AudioStream" uid="uid://dyifxdtw5vc4y" path="res://assets/sounds/hover.wav" id="2_bqqt6"]
 [ext_resource type="PackedScene" uid="uid://borvq51saaqrl" path="res://components/menu_background.tscn" id="3_rtw2f"]
 [ext_resource type="PackedScene" uid="uid://c5utsrfjx2bo5" path="res://components/title_label.tscn" id="4_8ln24"]
+[ext_resource type="PackedScene" uid="uid://b4ciylf8vf7r3" path="res://components/mouse_click_smoke_emitter.tscn" id="5_oa1go"]
 [ext_resource type="Theme" uid="uid://b8sualfxf8u44" path="res://theme/main_theme.tres" id="5_rtw2f"]
 
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rtw2f"]
@@ -34,6 +35,8 @@ anchor_right = 0.0
 offset_left = 0.0
 offset_right = 640.0
 grow_horizontal = 1
+
+[node name="MouseClickSmokeEmitter" parent="." instance=ExtResource("5_oa1go")]
 
 [node name="Control" type="CanvasLayer" parent="."]
 

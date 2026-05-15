@@ -1,10 +1,11 @@
-[gd_scene load_steps=8 format=3 uid="uid://cju0yt6xqftom"]
+[gd_scene load_steps=9 format=3 uid="uid://cju0yt6xqftom"]
 
 [ext_resource type="Script" uid="uid://bt21hb6i7dmr4" path="res://scenes/controls_menu.gd" id="1_d0u3u"]
 [ext_resource type="Texture2D" uid="uid://befbkvs8dehif" path="res://assets/sprites/menu_background.png" id="1_kdy74"]
 [ext_resource type="AudioStream" uid="uid://dyifxdtw5vc4y" path="res://assets/sounds/hover.wav" id="2_n0kuk"]
 [ext_resource type="PackedScene" uid="uid://borvq51saaqrl" path="res://components/menu_background.tscn" id="4_8jatx"]
 [ext_resource type="PackedScene" uid="uid://c5utsrfjx2bo5" path="res://components/title_label.tscn" id="4_n0kuk"]
+[ext_resource type="PackedScene" uid="uid://b4ciylf8vf7r3" path="res://components/mouse_click_smoke_emitter.tscn" id="5_62f8b"]
 [ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="5_knfhs"]
 [ext_resource type="Theme" uid="uid://b8sualfxf8u44" path="res://theme/main_theme.tres" id="6_jfu8g"]
 
@@ -29,6 +30,8 @@ texture = ExtResource("1_kdy74")
 
 [node name="MenuBackground" parent="." instance=ExtResource("4_8jatx")]
 modulate = Color(0.597176, 0.597176, 0.597176, 1)
+
+[node name="MouseClickSmokeEmitter" parent="." instance=ExtResource("5_62f8b")]
 
 [node name="TitleLabel" parent="." instance=ExtResource("4_n0kuk")]
 layout_mode = 0
