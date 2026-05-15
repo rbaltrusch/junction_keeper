@@ -1,6 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://b4ciylf8vf7r3"]
+[gd_scene load_steps=4 format=3 uid="uid://b4ciylf8vf7r3"]
 
 [ext_resource type="Script" uid="uid://bxijyxbnofcp3" path="res://components/mouse_click_smoke_emitter.gd" id="2_kk3dg"]
 
+[sub_resource type="Gradient" id="Gradient_nj1sy"]
+offsets = PackedFloat32Array(0, 0.808642)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_kk3dg"]
+gradient = SubResource("Gradient_nj1sy")
+width = 128
+height = 128
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0)
+
 [node name="MouseClickSmokeEmitter" type="Node2D"]
 script = ExtResource("2_kk3dg")
+
+[node name="PointLight2D" type="PointLight2D" parent="."]
+color = Color(0.941974, 0.872297, 0.485098, 1)
+energy = 0.2
+texture = SubResource("GradientTexture2D_kk3dg")
