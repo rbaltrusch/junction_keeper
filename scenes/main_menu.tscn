@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://c5xduihu2plis" path="res://scenes/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="1_l6cm7"]
 [ext_resource type="AudioStream" uid="uid://dyifxdtw5vc4y" path="res://assets/sounds/hover.wav" id="2_bqqt6"]
-[ext_resource type="Texture2D" uid="uid://befbkvs8dehif" path="res://assets/sprites/menu_background.png" id="2_wu84c"]
 [ext_resource type="PackedScene" uid="uid://c5utsrfjx2bo5" path="res://components/title_label.tscn" id="4_8ln24"]
 [ext_resource type="Texture2D" uid="uid://dhws1mn06omyj" path="res://assets/sprites/rail.png" id="4_rtw2f"]
+[ext_resource type="Theme" uid="uid://b8sualfxf8u44" path="res://theme/main_theme.tres" id="5_rtw2f"]
 
 [sub_resource type="Curve" id="Curve_8ln24"]
 _data = [Vector2(0.0159575, 0.0449438), 0.0, 0.0, 0, 0, Vector2(0.5, 0.176), 0.0, 0.0, 0, 0, Vector2(1, 0.045), 0.0, 0.0, 0, 0]
@@ -84,13 +84,6 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ekxnf")
 
-[node name="BackgroundImg" type="TextureRect" parent="."]
-visible = false
-layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-texture = ExtResource("2_wu84c")
-
 [node name="Background" type="ColorRect" parent="."]
 layout_mode = 0
 offset_right = 640.0
@@ -142,9 +135,9 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -50.0
-offset_top = -124.0
-offset_right = 50.0
+offset_left = -57.5
+offset_top = -170.0
+offset_right = 57.5
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
@@ -160,41 +153,35 @@ size_flags_vertical = 4
 
 [node name="StartButton" type="Button" parent="Control/CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
+theme = ExtResource("5_rtw2f")
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("1_l6cm7")
 text = "Start"
 
 [node name="ControlsButton" type="Button" parent="Control/CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("1_l6cm7")
+theme = ExtResource("5_rtw2f")
 text = "Controls"
 
 [node name="OptionsButton" type="Button" parent="Control/CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("1_l6cm7")
+theme = ExtResource("5_rtw2f")
 disabled = true
 text = "Options"
 
 [node name="QuitButton" type="Button" parent="Control/CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
-theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
-theme_override_constants/outline_size = 2
-theme_override_fonts/font = ExtResource("1_l6cm7")
+theme = ExtResource("5_rtw2f")
 text = "Quit"
 
-[node name="PointLight2D" type="PointLight2D" parent="."]
+[node name="PointLight2DVignette" type="PointLight2D" parent="."]
 position = Vector2(319.5, 180.5)
 scale = Vector2(0.995312, 0.997222)
 color = Color(0.907806, 0.994564, 0.948792, 1)
 energy = 1.49
 texture = SubResource("GradientTexture2D_oa1go")
 
-[node name="PointLight2D2" type="PointLight2D" parent="."]
+[node name="PointLight2DTitleVignette" type="PointLight2D" parent="."]
 position = Vector2(320, 81)
 color = Color(1, 0.842611, 0.73876, 1)
 energy = 0.3

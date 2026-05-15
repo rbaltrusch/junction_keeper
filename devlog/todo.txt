@@ -48,6 +48,7 @@ Very rarely a train can end up getting confused while reversing, going completel
 not so important:
     grass can spawn under rails
     trees sometimes spawn somewhat overlapping rails (due to random spawn offset) when spawning a tile below rail
+    control menu back button has slight artefact middling line due to rounding corners
 
 later:
     remove shake debug controls + debug script
