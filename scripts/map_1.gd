@@ -195,6 +195,7 @@ func pick_spawn_points(amount: int) -> Array[Vector2i]:
 	return copy.slice(0, amount)
 
 func _ready() -> void:
+	AudioController.play_level_music()
 	sun.rise(day_length_seconds)
 	emit_speed_change()
 	score_manager = ScoreManager.new()

@@ -1,13 +1,81 @@
-[gd_scene load_steps=3 format=3 uid="uid://lxo1hwc7e5l6"]
+[gd_scene load_steps=8 format=3 uid="uid://lxo1hwc7e5l6"]
 
 [ext_resource type="Script" uid="uid://3ujmq0hyae4h" path="res://components/audio_controller.gd" id="1_miohj"]
 [ext_resource type="AudioStream" uid="uid://blbv8spoy844k" path="res://assets/music/music.wav" id="1_ot6us"]
+[ext_resource type="AudioStream" uid="uid://6trmjfkhxbf2" path="res://assets/music/menu_music.wav" id="2_o3lc4"]
+[ext_resource type="AudioStream" uid="uid://bv415k5rjhrgu" path="res://assets/music/passing_train.wav" id="4_5qy2f"]
+
+[sub_resource type="Animation" id="Animation_ev6nh"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:_master_bus_volume")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_5qy2f"]
+resource_name = "fade_out"
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:_music_bus_volume")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(100, -0.25, 0, 0.633333, -6, 0, -0.666667, -11, 0.25, 0),
+"times": PackedFloat32Array(-0.0333333, 1)
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"stop"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ev6nh"]
+_data = {
+&"RESET": SubResource("Animation_ev6nh"),
+&"fade_out_music": SubResource("Animation_5qy2f")
+}
 
 [node name="AudioController" type="Node2D"]
 process_mode = 3
 script = ExtResource("1_miohj")
+_music_bus_volume = 99.581
 
-[node name="Music" type="AudioStreamPlayer" parent="."]
+[node name="MainMenuMusic" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_o3lc4")
+volume_db = 4.0
+autoplay = true
+bus = &"Music"
+
+[node name="LevelMusic" type="AudioStreamPlayer" parent="."]
 stream = ExtResource("1_ot6us")
 volume_db = 10.0
+bus = &"Music"
+
+[node name="PassingTrain" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_5qy2f")
+volume_db = -6.0
 autoplay = true
+bus = &"SFX"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_ev6nh")
+}

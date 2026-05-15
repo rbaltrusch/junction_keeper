@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3 uid="uid://bien8mu16mdlb"]
+[gd_scene load_steps=18 format=3 uid="uid://bien8mu16mdlb"]
 
 [ext_resource type="Script" uid="uid://c5xduihu2plis" path="res://scenes/main_menu.gd" id="1_ekxnf"]
 [ext_resource type="FontFile" uid="uid://dhwoic7cbm0dy" path="res://assets/fonts/Chango/Chango-Regular.ttf" id="1_l6cm7"]
@@ -30,9 +30,13 @@ particle_flag_disable_z = true
 inherit_velocity_ratio = 1.0
 direction = Vector3(1, 0.563, 0)
 spread = 0.0
-initial_velocity_min = 50.0
-initial_velocity_max = 50.0
+initial_velocity_min = 10.0
+initial_velocity_max = 10.0
 gravity = Vector3(0, 0, 0)
+linear_accel_min = 0.999998
+linear_accel_max = 0.999998
+hue_variation_min = -0.01
+hue_variation_max = 0.00999998
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_oa1go"]
 particle_flag_disable_z = true
@@ -40,11 +44,36 @@ emission_shape_offset = Vector3(0, -100, 0)
 inherit_velocity_ratio = 1.0
 direction = Vector3(0, -1, 0)
 spread = 0.0
-initial_velocity_min = -100.0
-initial_velocity_max = -100.0
+initial_velocity_min = -50.0
+initial_velocity_max = -50.0
 gravity = Vector3(0, 0, 0)
 scale_min = 7.0
 scale_max = 7.0
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_rtw2f"]
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_rtw2f"]
+colors = PackedColorArray(1, 1, 1, 1, 0.0728426, 0.0728426, 0.0728426, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_oa1go"]
+gradient = SubResource("Gradient_rtw2f")
+width = 640
+height = 360
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_oa1go"]
+offsets = PackedFloat32Array(0, 0.808642)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_tbmy8"]
+gradient = SubResource("Gradient_oa1go")
+width = 500
+height = 190
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.9, 0)
 
 [node name="MainMenu" type="Control"]
 layout_mode = 3
@@ -72,29 +101,31 @@ color = Color(0.215686, 0.580392, 0.431373, 1)
 stream = ExtResource("2_bqqt6")
 
 [node name="GPUParticles2D_StripeEmitter" type="GPUParticles2D" parent="."]
-amount = 15
+amount = 20
 texture = SubResource("CurveXYZTexture_tbmy8")
-lifetime = 15.0
+lifetime = 35.0
 preprocess = 60.0
 trail_enabled = true
-trail_lifetime = 0.55
+trail_lifetime = 1.0
 process_material = SubResource("ParticleProcessMaterial_jk1qb")
 
 [node name="GPUParticles2DRailsLeft" type="GPUParticles2D" parent="."]
 position = Vector2(130, 0)
 texture = ExtResource("4_rtw2f")
-lifetime = 6.4
+lifetime = 12.4
 preprocess = 60.0
 process_material = SubResource("ParticleProcessMaterial_oa1go")
 
 [node name="GPUParticles2DRailsRight" type="GPUParticles2D" parent="."]
 position = Vector2(510, 0)
 texture = ExtResource("4_rtw2f")
-lifetime = 6.4
+lifetime = 12.8
 preprocess = 60.0
 process_material = SubResource("ParticleProcessMaterial_oa1go")
 
 [node name="TitleLabel" parent="." instance=ExtResource("4_8ln24")]
+top_level = true
+material = SubResource("CanvasItemMaterial_rtw2f")
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
@@ -103,34 +134,45 @@ offset_left = 0.0
 offset_right = 640.0
 grow_horizontal = 1
 
-[node name="VBoxContainer" type="VBoxContainer" parent="."]
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -46.5
-offset_right = 46.5
-offset_bottom = 127.0
-grow_horizontal = 2
-grow_vertical = 2
+[node name="Control" type="CanvasLayer" parent="."]
 
-[node name="StartButton" type="Button" parent="VBoxContainer"]
+[node name="CenterContainer" type="CenterContainer" parent="Control"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -50.0
+offset_top = -124.0
+offset_right = 50.0
+grow_horizontal = 2
+grow_vertical = 0
+size_flags_horizontal = 4
+
+[node name="MarginContainer" type="MarginContainer" parent="Control/CenterContainer"]
+layout_mode = 2
+theme_override_constants/margin_bottom = 35
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/CenterContainer/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="StartButton" type="Button" parent="Control/CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("1_l6cm7")
 text = "Start"
 
-[node name="ControlsButton" type="Button" parent="VBoxContainer"]
+[node name="ControlsButton" type="Button" parent="Control/CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("1_l6cm7")
 text = "Controls"
 
-[node name="OptionsButton" type="Button" parent="VBoxContainer"]
+[node name="OptionsButton" type="Button" parent="Control/CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
 theme_override_constants/outline_size = 2
@@ -138,18 +180,34 @@ theme_override_fonts/font = ExtResource("1_l6cm7")
 disabled = true
 text = "Options"
 
-[node name="QuitButton" type="Button" parent="VBoxContainer"]
+[node name="QuitButton" type="Button" parent="Control/CenterContainer/MarginContainer/VBoxContainer"]
 layout_mode = 2
 theme_override_colors/font_outline_color = Color(0.878431, 0.729412, 0.266667, 0.917647)
 theme_override_constants/outline_size = 2
 theme_override_fonts/font = ExtResource("1_l6cm7")
 text = "Quit"
 
-[connection signal="mouse_entered" from="VBoxContainer/StartButton" to="." method="_on_start_button_mouse_entered"]
-[connection signal="pressed" from="VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
-[connection signal="mouse_entered" from="VBoxContainer/ControlsButton" to="." method="_on_controls_button_mouse_entered"]
-[connection signal="pressed" from="VBoxContainer/ControlsButton" to="." method="_on_controls_button_pressed"]
-[connection signal="mouse_entered" from="VBoxContainer/OptionsButton" to="." method="_on_options_button_mouse_entered"]
-[connection signal="pressed" from="VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
-[connection signal="mouse_entered" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_mouse_entered"]
-[connection signal="pressed" from="VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]
+[node name="PointLight2D" type="PointLight2D" parent="."]
+position = Vector2(319.5, 180.5)
+scale = Vector2(0.995312, 0.997222)
+color = Color(0.907806, 0.994564, 0.948792, 1)
+energy = 1.49
+texture = SubResource("GradientTexture2D_oa1go")
+
+[node name="PointLight2D2" type="PointLight2D" parent="."]
+position = Vector2(320, 81)
+color = Color(1, 0.842611, 0.73876, 1)
+energy = 0.3
+texture = SubResource("GradientTexture2D_tbmy8")
+
+[node name="CanvasModulate" type="CanvasModulate" parent="."]
+color = Color(0.122252, 0.122252, 0.122252, 1)
+
+[connection signal="mouse_entered" from="Control/CenterContainer/MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_mouse_entered"]
+[connection signal="pressed" from="Control/CenterContainer/MarginContainer/VBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
+[connection signal="mouse_entered" from="Control/CenterContainer/MarginContainer/VBoxContainer/ControlsButton" to="." method="_on_controls_button_mouse_entered"]
+[connection signal="pressed" from="Control/CenterContainer/MarginContainer/VBoxContainer/ControlsButton" to="." method="_on_controls_button_pressed"]
+[connection signal="mouse_entered" from="Control/CenterContainer/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_mouse_entered"]
+[connection signal="pressed" from="Control/CenterContainer/MarginContainer/VBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
+[connection signal="mouse_entered" from="Control/CenterContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_mouse_entered"]
+[connection signal="pressed" from="Control/CenterContainer/MarginContainer/VBoxContainer/QuitButton" to="." method="_on_quit_button_pressed"]

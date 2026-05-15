@@ -19,7 +19,7 @@ config/icon="uid://ck6vxymjtapwy"
 [autoload]
 
 AudioController="*res://components/audio_controller.tscn"
-FullScreenManager="res://components/full_screen_manager.tscn"
+FullScreenManager="*res://components/full_screen_manager.tscn"
 
 [display]
 
