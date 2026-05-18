@@ -28,6 +28,7 @@ window/size/viewport_height=360
 window/size/mode=3
 window/size/resizable=false
 window/stretch/mode="canvas_items"
+mouse_cursor/custom_image="uid://ctdcxm2w6k0yg"
 
 [editor]
 
