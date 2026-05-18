@@ -2,6 +2,11 @@ new todos
 
 replace temp sounds (e.g. points)
 
+new cursor is not so visible inside levels
+
+leave particles on tree wind shake
+stations and trains fall from sky on spawn
+
 shader
 
 particles
